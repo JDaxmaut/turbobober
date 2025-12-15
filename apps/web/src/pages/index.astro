@@ -1,5 +1,18 @@
 ---
+import { ScrollArea } from "@/components/ui/scroll-area";
+import "../styles/global.css";
+import Header from "../components/header.astro";
 
+// import { PayloadSDK } from "@payloadcms/sdk";
+// import type { Config } from "@repo/cms";
+//
+// const sdk = new PayloadSDK<Config>({
+// 	baseURL: "http://localhost:3001/api",
+// });
+//
+// const tests = await sdk.find({
+// 	collection: "test",
+// });
 ---
 
 <html lang="en">
@@ -10,7 +23,11 @@
 		<meta name="generator" content={Astro.generator} />
 		<title>Astro</title>
 	</head>
-	<body>
-		<h1>Astro</h1>
+	<body class="antialiased h-screen overflow-hidden">
+		<ScrollArea client:load class="h-full">
+			<Header />
+			<main>nigga</main>
+			<footer></footer>
+		</ScrollArea>
 	</body>
 </html>
