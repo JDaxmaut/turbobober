@@ -1,45 +1,380 @@
 ---
-import { ScrollArea } from "@/components/ui/scroll-area";
-import "../styles/global.css";
-import Header from "../components/header.astro";
-import { m } from "@/paraglide/messages";
-import { getLocale, localizeHref } from "@/paraglide/runtime";
-import Button from "@/components/button.vue";
+import DefaultLayout from "../layouts/default.astro";
+import FaqSection from "../components/main/FaqSection.vue";
+import ContactUsButton from "../components/contact-us-button.vue";
+import DirectionSelectItem from "../components/directions/DirectionSelectItem.vue";
+import InstitutionsCarousel from "../components/InstitutionsCarousel.vue";
+import DirectionsDirectionItem from "../components/directions/DirectionsDirectionItem.vue";
+import ReviewItem from "../components/reviews/ReviewItem.vue";
+import {
+	Card,
+	CardContent,
+	CardDescription,
+	CardFooter,
+	CardHeader,
+	CardTitle,
+} from "@/components/ui/card";
+import { Heart, Check } from "lucide-vue-next";
 
-const currentLocale = getLocale();
-// import { PayloadSDK } from "@payloadcms/sdk";
-// import type { Config } from "@repo/cms";
-//
-// const sdk = new PayloadSDK<Config>({
-// 	baseURL: "http://localhost:3001/api",
-// });
-//
-// const tests = await sdk.find({
-// 	collection: "test",
-// });
+const reviews = [
+	{
+		name: "John Doe",
+		date_created: "2023-01-01",
+		heading: "Лечебные курорты",
+		text: "Вы получаете персональные рекомендации с учетом вашего состояния здоровья и медицинских показаний",
+	},
+	{
+		name: "John Doe",
+		date_created: "2023-01-01",
+		heading: "Лечебные курорты",
+		text: "Вы получаете персональные рекомендации с учетом вашего состояния здоровья и медицинских показаний",
+	},
+	{
+		name: "John Doe",
+		date_created: "2023-01-01",
+		heading: "Лечебные курорты",
+		text: "Вы получаете персональные рекомендации с учетом вашего состояния здоровья и медицинских показаний",
+	},
+];
+
+const features = [
+	{
+		title: "Expert Team",
+		description:
+			"Our experienced professionals deliver exceptional results with years of industry expertise",
+	},
+	{
+		title: "Proven Results",
+		description:
+			"We have helped thousands of clients achieve their goals with measurable success",
+	},
+	{
+		title: "Customer First",
+		description:
+			"Your satisfaction is our priority with 24/7 support and dedicated account managers",
+	},
+	{
+		title: "Innovation Driven",
+		description:
+			"We stay ahead of the curve with cutting-edge solutions and modern technology",
+	},
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body class="antialiased h-screen overflow-hidden">
-		<ScrollArea client:load class="h-full">
-			<Header />
-			<main>
-				{m.example_message({ username: "nigger" })}
-				{currentLocale}
-				<div>
-					<Button client:load locale="de" title="de" />
-					<Button client:load locale="en" title="en" />
+<DefaultLayout>
+	<section
+		aria-label="hero-section"
+		class="lg:min-h-[calc(100svh-(5rem+2px))] bg-conic/decreasing flex flex-col items-center relative justify-center from-violet-700 via-lime-300 to-violet-700 mt-0"
+	>
+		<div
+			class="shadow-lg lg:ml-[400px] lg:size-fit p-2 lg:p-8 lg:max-w-[950px] bg-bg-front/70 backdrop-blur-2xl rounded-md flex flex-col items-center lg:items-start"
+		>
+			<h1 class="lg:mb-8 mb-4 lg:text-8xl text-5xl">h1</h1>
+			<p class="text-lg lg:text-2xl text-text-dark">p</p>
+			<ContactUsButton
+				client:load
+				class="lg:text-3xl text-2xl px-8 py-6 lg:px-16 lg:py-10 mt-8 lg:mt-16 lg:w-fit w-full"
+			>
+				button
+			</ContactUsButton>
+		</div>
+	</section>
+	<section class="container mx-auto space-y-24">
+		<div class="text-center">
+			<h2 class="mb-4">Чем мы можем помочь</h2>
+			<p>
+				Вы получаете профессиональную поддержку на каждом этапе вашего лечения
+			</p>
+		</div>
+
+		<div class="grid grid-cols-2 gap-8">
+			<Card class="flex flex-row items-center gap-4 p-4 py-8">
+				<div class="p-2 bg-muted rounded-md">
+					<Heart class="text-primary size-12" />
 				</div>
-				<a href={localizeHref("/about")}>about</a>
-			</main>
-			<footer></footer>
-		</ScrollArea>
-	</body>
-</html>
+				<div class="flex-1">
+					<h3 class="mb-1 text-2xl">Подбор учреждения под диагноз</h3>
+					<p class="text-lg">
+						Вы получаете персональные рекомендации с учетом вашего состояния
+						здоровья и медицинских показаний
+					</p>
+				</div>
+			</Card>
+			<Card class="flex flex-row items-center gap-4 p-4 py-8">
+				<div class="p-2 bg-muted rounded-md">
+					<Heart class="text-primary size-12" />
+				</div>
+				<div class="flex-1">
+					<h3 class="mb-1 text-2xl">Подбор учреждения под диагноз</h3>
+					<p class="text-base">
+						Вы получаете персональные рекомендации с учетом вашего состояния
+						здоровья и медицинских показаний
+					</p>
+				</div>
+			</Card>
+			<Card class="flex flex-row items-center gap-4 p-4 py-8">
+				<div class="p-2 bg-muted rounded-md">
+					<Heart class="text-primary size-12" />
+				</div>
+				<div class="flex-1">
+					<h3 class="mb-1 text-2xl">Подбор учреждения под диагноз</h3>
+					<p class="text-base">
+						Вы получаете персональные рекомендации с учетом вашего состояния
+						здоровья и медицинских показаний
+					</p>
+				</div>
+			</Card>
+			<Card class="flex flex-row items-center gap-4 p-4 py-8">
+				<div class="p-2 bg-muted rounded-md">
+					<Heart class="text-primary size-12" />
+				</div>
+				<div class="flex-1">
+					<h3 class="mb-1 text-2xl">Подбор учреждения под диагноз</h3>
+					<p class="text-base">
+						Вы получаете персональные рекомендации с учетом вашего состояния
+						здоровья и медицинских показаний
+					</p>
+				</div>
+			</Card>
+		</div>
+
+		<div class="text-center">
+			<ContactUsButton class="page-button" client:load>
+				Получить персональную консультацию
+			</ContactUsButton>
+			<p class="text-base mt-2">
+				Бесплатная консультация • Без обязательств • Ответ в течение 1 часа
+			</p>
+		</div>
+	</section>
+
+	<section class="container mx-auto space-y-24">
+		<div class="text-center">
+			<h2 class="mb-4">Где мы работаем</h2>
+			<p>Подбираем оптимальное направление в зависимости от ваших задач</p>
+		</div>
+
+		<div>
+			<Card class="p-0 col-span-2 overflow-hidden pb-8">
+				<CardHeader class="relative h-40 flex items-center justify-center">
+					<div class="bg-green-300 size-full absolute top-0"></div>
+					<h3 class="z-10">Лечение в Турции</h3>
+				</CardHeader>
+				<CardContent>
+					<h4 class="text-center text-xl">Когда выбирают турцию</h4>
+					<ul class="grid grid-cols-2 gap-4 mt-4">
+						<li>
+							<DirectionSelectItem title="Подбор учреждения под диагноз">
+								<Heart class="text-primary size-8" />
+							</DirectionSelectItem>
+						</li>
+						<li>
+							<DirectionSelectItem title="Операции и сложные вмешательства">
+								<Heart class="text-primary size-8" />
+							</DirectionSelectItem>
+						</li>
+						<li>
+							<DirectionSelectItem title="Международные протоколы">
+								<Heart class="text-primary size-8" />
+							</DirectionSelectItem>
+						</li>
+						<li>
+							<DirectionSelectItem
+								title="Опыт работы с иностранными пациентами"
+							>
+								<Heart class="text-primary size-8" />
+							</DirectionSelectItem>
+						</li>
+					</ul>
+				</CardContent>
+			</Card>
+
+			<div class="grid grid-cols-2 auto-rows-[15rem] gap-8 mt-8">
+				<DirectionsDirectionItem title="Пластическая хирургия" />
+				<DirectionsDirectionItem title="Стоматология" type="vertical" />
+				<DirectionsDirectionItem title="Кардиология" type="vertical" />
+				<DirectionsDirectionItem title="Репродуктивная медицина" />
+				<DirectionsDirectionItem title="Реабилитация" type="horizontal" />
+			</div>
+		</div>
+		<div class="text-center">
+			<ContactUsButton class="page-button" client:load>
+				Получить персональную консультацию
+			</ContactUsButton>
+			<p class="text-base mt-2">
+				Мы подбираем не клинику «в целом», а врача и решение под конкретный
+				случай.
+			</p>
+		</div>
+
+		<div>
+			<Card class="p-0 col-span-2 overflow-hidden pb-8">
+				<CardHeader class="relative h-40 flex items-center justify-center">
+					<div class="bg-orange-300 size-full absolute top-0"></div>
+					<h3 class="z-10">Оздоровление на юге России</h3>
+				</CardHeader>
+				<CardContent>
+					<h4 class="text-center text-xl">Когда подходит юг России</h4>
+					<ul class="grid grid-cols-2 gap-4 mt-4">
+						<li>
+							<DirectionSelectItem title="Восстановление и реабилитация">
+								<Heart class="text-primary size-8" />
+							</DirectionSelectItem>
+						</li>
+						<li>
+							<DirectionSelectItem title="Хронические заболевания">
+								<Heart class="text-primary size-8" />
+							</DirectionSelectItem>
+						</li>
+						<li>
+							<DirectionSelectItem title="Профилактика и санаторное лечение">
+								<Heart class="text-primary size-8" />
+							</DirectionSelectItem>
+						</li>
+						<li>
+							<DirectionSelectItem title="Мягкие курортные программы">
+								<Heart class="text-primary size-8" />
+							</DirectionSelectItem>
+						</li>
+					</ul>
+				</CardContent>
+			</Card>
+
+			<div class="grid grid-cols-2 auto-rows-[15rem] gap-8 mt-8">
+				<DirectionsDirectionItem title="Санатории" />
+				<DirectionsDirectionItem title="Лечебные курорты" />
+				<DirectionsDirectionItem
+					title="Индивидуальные программы восстановления"
+					type="horizontal"
+				/>
+			</div>
+		</div>
+
+		<div class="text-center">
+			<ContactUsButton class="page-button" client:load>
+				Получить персональную консультацию
+			</ContactUsButton>
+			<p class="text-base mt-2">
+				Мы учитываем климат, профиль санатория и реальное состояние пациента.
+			</p>
+		</div>
+	</section>
+
+	<section
+		class="relative overflow-hidden space-y-24"
+		aria-labelledby="what-we-do"
+	>
+		<div class="text-center">
+			<h2 class="mb-4">Как мы подбираем лечение</h2>
+			<p>Подбираем оптимальное направление в зависимости от ваших задач</p>
+		</div>
+		<div class="container mx-auto">
+			<div class="lg:grid items-center gap-12 lg:grid-cols-2">
+				<div class="relative h-full overflow-hidden rounded-md hidden lg:block">
+					<div class="size-full bg-green-300 rounded-md"></div>
+					<div
+						class="absolute inset-0 bg-linear-to-r from-transparent via-bg/50 to-bg"
+					>
+					</div>
+				</div>
+
+				<div class="space-y-8">
+					<div>
+						<ul class="space-y-6">
+							{
+								features.map((feature, index) => (
+									<li class="flex gap-4 items-start">
+										<div class="flex min-w-10 h-10 items-center justify-center text-xl text-primary rounded-full bg-primary/10">
+											{index + 1}
+										</div>
+										<div class="space-y-1">
+											<h3 class="text-xl font-semibold">{feature.title}</h3>
+											<p class="leading-relaxed text-muted-foreground text-xl lg:text-2xl">
+												{feature.description}
+											</p>
+										</div>
+									</li>
+								))
+							}
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="text-center">
+			<ContactUsButton class="page-button" client:load>
+				Начать подбор лечения
+			</ContactUsButton>
+		</div>
+	</section>
+
+	<section class="space-y-24">
+		<div class="container mx-auto">
+			<div class="text-center">
+				<h2 class="mb-4">С кем мы сотрудничаем</h2>
+				<p>
+					Мы сотрудничаем только с учреждениями, имеющими медицинскую лицензию и
+					подтверждённую практику.
+				</p>
+			</div>
+		</div>
+
+		<div>
+			<InstitutionsCarousel client:load />
+		</div>
+	</section>
+
+	<section class="space-y-24 bg-primary/10 py-24">
+		<div class="container mx-auto">
+			<div
+				class="bg-text-dark/90 p-12 text-text-light rounded-xl flex flex-row items-center gap-8 mx-auto max-w-5xl"
+			>
+				<div class="w-2/3 space-y-4">
+					<h2>Не знаете с чего начать?</h2>
+					<p class="text-text-light/80">
+						Оставьте заявку на подбор лечения и мы вышлем вам соответствующие
+						учреждения
+					</p>
+					<div class="text-action text-lg flex items-center gap-4">
+						<span class="flex items-center gap-2"
+							><Check /> Без обязательств</span
+						>
+						<span class="flex items-center gap-2"
+							><Check /> Бесплатная консультация</span
+						>
+					</div>
+				</div>
+				<div class="w-1/3 text-center">
+					<ContactUsButton
+						class="page-button bg-action hover:bg-action/80 focus-visible:outline-action"
+						client:load
+					>
+						Начать подбор лечения
+					</ContactUsButton>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="space-y-24 container mx-auto">
+		<div class="text-center">
+			<h2 class="mb-4">Отзывы наших клиентов</h2>
+		</div>
+		<ul class="grid lg:grid-cols-3 gap-8 w-full">
+			{
+				reviews.map((review) => (
+					<li>
+						<ReviewItem
+							name={review.name}
+							date_created={review.date_created}
+							heading={review.heading}
+							text={review.text}
+						/>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+	<FaqSection client:load />
+</DefaultLayout>

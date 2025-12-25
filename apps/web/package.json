@@ -17,6 +17,8 @@
     "astro": "^5.16.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "embla-carousel-auto-scroll": "^8.6.0",
+    "embla-carousel-vue": "^8.6.0",
     "lucide-vue-next": "^0.561.0",
     "reka-ui": "^2.6.1",
     "tailwind-merge": "^3.4.0",
@@ -24,10 +26,8 @@
     "vue": "^3.5.25"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.1",
     "@inlang/paraglide-js": "2.7.0",
     "@repo/cms": "workspace:*",
-    "eslint": "^9.39.2",
     "globals": "^16.5.0",
     "prettier": "3.7.4",
     "prettier-plugin-astro": "^0.14.1",

@@ -1,0 +1,13 @@
+---
+import { cn } from "@/lib/utils";
+import { localizeHref } from "@/paraglide/runtime";
+
+const { className } = Astro.props;
+---
+
+<a
+	href={localizeHref("/")}
+	class={cn("h-full w-60 rounded-md relative block focus", className)}
+>
+	<img class="object-contain" src="/logo.png" alt="logo" />
+</a>

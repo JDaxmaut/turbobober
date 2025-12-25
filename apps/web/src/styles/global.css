@@ -7,15 +7,11 @@
   --font-sans:
     "Inter", "Geist", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	--font-mono: "Geist_Mono", ui-monospace, monospace;
 }
 
 :root {
-  /* body[data-scroll-locked][data-scroll-locked] { */
-  /*   overflow: auto !important; */
-  /* } */
-  /* body[data-scroll-locked] { */
-  /*   margin-right: 0 !important; */
-  /* } */
+	--color-action: oklch(0.7144 0.1938 48.25);
 
   --color-bg: oklch(97.5% 0.0132 239.6);
   --color-bg-front: oklch(1 0 243.65);
@@ -65,6 +61,8 @@
 }
 
 @theme inline {
+	--color-action: var(--color-action);
+
   --color-bg: var(--color-bg);
   --color-bg-front: var(--color-bg-front);
 
@@ -137,21 +135,22 @@
   .button {
     @apply lg:text-2xl p-8 px-16 w-full lg:w-fit text-xl;
   }
+
+	.page-button {@apply text-xl px-8 py-6;}
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50 text-foreground;
+    @apply border-border outline-ring/50;
   }
   html,
   body {
-    @apply bg-bg;
+    @apply bg-bg text-foreground;
   }
   section {
-    @apply lg:my-32 my-16 px-2 lg:px-0;
+    @apply lg:my-42 my-16 px-2 lg:px-0;
   }
   .link {
     @apply text-xl border-none hover:underline underline-offset-2 text-action-color font-semibold hover:text-action-color/80 transition-all ring-0 p-0.5 rounded-md cursor-pointer focus;
   }
 }
-

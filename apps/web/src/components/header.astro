@@ -1,3 +1,24 @@
-<header class="px-32 border-b border-primary/20 bg-bg-front sticky z-50 top-0 backdrop-blur-2xl w-full">
+---
+import LocaleSwitcher from "./locale-switcher.vue";
+import { Phone } from "lucide-vue-next";
+import ContactUsButton from "./contact-us-button.vue";
+import Logo from "./logo.astro";
+import HeaderNavMenu from "./header-nav-menu.vue";
+---
 
+<header
+	class="px-32 border-b border-primary/20 bg-bg-front sticky z-50 top-0 backdrop-blur-2xl w-full"
+>
+	<div class="relative w-full flex justify-center items-center min-h-20">
+		<Logo className="absolute left-0" />
+		<HeaderNavMenu client:load />
+		<div class="absolute right-0 flex gap-4">
+			<LocaleSwitcher className="**:text-lg" client:load />
+			<ContactUsButton class="text-lg" client:load>
+				<Phone class="stroke-text-light mr-1" />
+				<!-- {t("buttonLabel")} -->
+				button
+			</ContactUsButton>
+		</div>
+	</div>
 </header>

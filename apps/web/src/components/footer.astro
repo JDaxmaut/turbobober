@@ -1,0 +1,105 @@
+---
+import LocaleSwitcher from "./locale-switcher.vue";
+import Logo from "./logo.astro";
+import { Mail, MapPin, Phone } from "lucide-vue-next";
+---
+
+<footer
+	class="bg-primary/10 py-16 w-screen px-2 lg:px-0"
+>
+	<div class="container mx-auto flex flex-col-reverse lg:flex-row pb-8">
+		<section class="grid lg:grid-cols-3 gap-4 grow m-0">
+			<div class="w-fit">
+				<h3 class="text-xl mb-8">Catalog</h3>
+				<nav>
+					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
+						<li>
+							<a class="link" href="/catalog/browse/regions"> regions </a>
+						</li>
+						<li>
+							<a class="link" href="/catalog/browse/types"> regions </a>
+						</li>
+						<li>
+							<a class="link" href="/catalog/browse/goals"> regions </a>
+						</li>
+						<li>
+							<a class="link" href="/catalog/browse/directions"> regions </a>
+						</li>
+					</ul>
+				</nav>
+			</div>
+			<div class="w-fit">
+				<h3 class="text-xl mb-8">Company</h3>
+				<nav>
+					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
+						<li>
+							<a class="link" href="#"> regios </a>
+						</li>
+						<li>
+							<a class="link" href="#"> regios </a>
+						</li>
+						<li>
+							<a class="link" href="#"> Partners </a>
+						</li>
+						<li>
+							<a class="link" href="#"> Blog </a>
+						</li>
+					</ul>
+				</nav>
+			</div>
+			<div class="w-fit">
+				<h3 class="text-xl mb-8">Documents</h3>
+				<nav>
+					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
+						<li>
+							<a class="link" href="#"> Policy </a>
+						</li>
+						<li>
+							<a class="link" href="#"> Terms of service </a>
+						</li>
+						<li>
+							<a class="link" href="#"> User agreement </a>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</section>
+		<section class="w-full lg:w-1/4 mb-8 mt-0 lg:m-0">
+			<div class="space-y-6">
+				<div>
+					<div class="h-20 rounded-md mb-4">
+						<Logo class="size-full" />
+					</div>
+
+					<p class="text-text-muted text-lg">p</p>
+				</div>
+				<ul class="[&_a]:text-lg space-y-2">
+					<li class="flex items-center gap-2">
+						<Phone class="stroke-primary" />
+						<a class="link font-normal text-text-dark" href="#">
+							+7 (495) 123-45-67
+						</a>
+					</li>
+					<li class="flex items-center gap-2">
+						<Mail class="stroke-primary" />
+						<a class="link font-normal text-text-dark" href="#">
+							info@wellness.com
+						</a>
+					</li>
+					<li class="flex items-center gap-2">
+						<MapPin class="stroke-primary" />
+						<span class="text-text-muted">address</span>
+					</li>
+				</ul>
+			</div>
+		</section>
+	</div>
+	<div class="pt-4 border-border border-t-2">
+		<div
+			class="container mx-auto flex flex-col lg:flex-row justify-between items-center"
+		>
+			<p class="text-text-muted text-base">rights</p>
+			<LocaleSwitcher />
+		</div>
+	</div>
+</footer>
