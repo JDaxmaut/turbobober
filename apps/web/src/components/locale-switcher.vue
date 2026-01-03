@@ -20,6 +20,8 @@ function changeLocale(locale: Locale | null): void {
   }
   setLocale(locale);
 }
+
+const locale = getLocale();
 </script>
 
 <template>
@@ -31,7 +33,8 @@ function changeLocale(locale: Locale | null): void {
     <SelectTrigger>
       <SelectValue>
         <Globe class="size-4" />
-        {{ getLocale() }}
+				<template v-if="locale === 'ru'">Русский</template>
+				<template v-if="locale === 'en'">English</template>
       </SelectValue>
     </SelectTrigger>
     <SelectContent>
@@ -40,7 +43,8 @@ function changeLocale(locale: Locale | null): void {
         :key="String(locale)"
         :value="locale"
       >
-        {{ locale }}
+				<template v-if="locale === 'ru'">Русский</template>
+				<template v-if="locale === 'en'">English</template>
       </SelectItem>
     </SelectContent>
   </Select>
