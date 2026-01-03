@@ -35,7 +35,7 @@ export default defineConfig({
         project: "./project.inlang",
         outdir: "./src/paraglide",
         disableAsyncLocalStorage: true,
-        strategy: ["url", "cookie"],
+        strategy: ["url", "cookie", "baseLocale"],
       }),
     ],
   },

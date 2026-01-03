@@ -7,32 +7,33 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { m } from "@/paraglide/messages";
 
 const russianDirections = [
   {
-    title: "Санаторно-курортное лечение",
+    title: m.russia_direction_resort_title(),
     options: [
-      "Сердечно-сосудистое здоровье",
-      "Заболевания опорно-двигательного аппарата",
-      "Нервная система и психоэмоциональное восстановление",
-      "Органы дыхания",
-      "Эндокринология и метаболизм",
-      "Репродуктивное здоровье",
-      "Дерматология и эстетическое восстановление кожи",
-      "Заболевания желудочно-кишечного тракта",
-      "Реабилитация и восстановительная медицина",
+      m.russia_direction_resort_option1(),
+      m.russia_direction_resort_option2(),
+      m.russia_direction_resort_option3(),
+      m.russia_direction_resort_option4(),
+      m.russia_direction_resort_option5(),
+      m.russia_direction_resort_option6(),
+      m.russia_direction_resort_option7(),
+      m.russia_direction_resort_option8(),
+      m.russia_direction_resort_option9(),
     ],
   },
   {
-    title: "Восстановительная медицина",
+    title: m.russia_direction_rehab_title(),
     options: [
-      "Органы дыхания",
-      "Опорно-двигательный аппарат",
-      "Нервная система",
-      "Сердечно-сосудистая система",
-      "Пищеварительная система",
-      "Кожные заболевания",
-      "Эндокринная система",
+      m.russia_direction_rehab_option1(),
+      m.russia_direction_rehab_option2(),
+      m.russia_direction_rehab_option3(),
+      m.russia_direction_rehab_option4(),
+      m.russia_direction_rehab_option5(),
+      m.russia_direction_rehab_option6(),
+      m.russia_direction_rehab_option7(),
     ],
   },
 ];
@@ -40,11 +41,7 @@ const russianDirections = [
 
 <template>
   <Card class="p-4">
-    <Accordion
-      type="single"
-      collapsible
-      class="divide-primary/20"
-    >
+    <Accordion type="single" collapsible class="divide-primary/20">
       <AccordionItem
         v-for="(direction, index) in russianDirections"
         :value="`item-${index + 1}`"

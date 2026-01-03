@@ -4,6 +4,7 @@ import { Phone } from "lucide-vue-next";
 import ContactUsButton from "./contact-us-button.vue";
 import Logo from "./logo.astro";
 import HeaderNavMenu from "./header-nav-menu.vue";
+import { m } from "@/paraglide/messages";
 ---
 
 <header
@@ -16,7 +17,7 @@ import HeaderNavMenu from "./header-nav-menu.vue";
 			<LocaleSwitcher className="**:text-lg" client:load />
 			<ContactUsButton class="text-lg" client:load>
 				<Phone class="stroke-text-light mr-1" />
-				Связаться с нами
+				{m.contact_button()}
 			</ContactUsButton>
 		</div>
 	</div>

@@ -7,154 +7,155 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { m } from "@/paraglide/messages";
 
 const turkeyDirections = [
   {
-    title: "Стоматология",
+    title: m.turkey_direction_dentistry_title(),
     options: [
-      "Имплантация зубов (классическая, одномоментная)",
-      "All-on-4 / All-on-6",
-      "Цифровое протезирование (CAD/CAM)",
-      "Коронки и мосты (цирконий, E-max)",
-      "Виниры",
-      "Синус-лифтинг и костная пластика",
-      "Лечение каналов под микроскопом",
-      "Полная реабилитация полости рта",
-    ],
-  },
-	{
-		title: "Эстетическая, пластическая и реконструктивная хирургия",
-		options: [
-			"3D ринопластика",
-			"Абдоминопластика",
-			"Увеличение груди:",
-			"Мастопексия",
-			"Блефаропластика",
-			"Липосакция",
-		],
-	},
-  {
-    title: "Пересадка волос",
-    options: [
-      "FUE",
-      "DHI",
-      "Sapphire FUE",
-      "Пересадка бороды и усов",
-      "Пересадка бровей",
-      "PRP-терапия",
-      "Мезотерапия кожи головы",
-      "Программы восстановления волос",
+      m.turkey_direction_dentistry_option1(),
+      m.turkey_direction_dentistry_option2(),
+      m.turkey_direction_dentistry_option3(),
+      m.turkey_direction_dentistry_option4(),
+      m.turkey_direction_dentistry_option5(),
+      m.turkey_direction_dentistry_option6(),
+      m.turkey_direction_dentistry_option7(),
+      m.turkey_direction_dentistry_option8(),
     ],
   },
   {
-    title: "Офтальмология",
+    title: m.turkey_direction_aesthetic_title(),
     options: [
-      "LASIK",
-      "Femto LASIK",
-      "SMILE",
-      "ReLEx SMILE",
-      "Замена хрусталика (IOL)",
-      "Лечение катаракты",
-      "Комплексная диагностика зрения",
-      "Послеоперационное наблюдение",
+      m.turkey_direction_aesthetic_option1(),
+      m.turkey_direction_aesthetic_option2(),
+      m.turkey_direction_aesthetic_option3(),
+      m.turkey_direction_aesthetic_option4(),
+      m.turkey_direction_aesthetic_option5(),
+      m.turkey_direction_aesthetic_option6(),
     ],
   },
   {
-    title: "Пластическая хирургия",
+    title: m.turkey_direction_hair_title(),
     options: [
-      "Ринопластика",
-      "Блефаропластика",
-      "Маммопластика",
-      "Абдоминопластика",
-      "Липосакция",
-      "Липофилинг",
-      "Подтяжка лица и тела",
-      "Реконструктивная хирургия",
+      m.turkey_direction_hair_option1(),
+      m.turkey_direction_hair_option2(),
+      m.turkey_direction_hair_option3(),
+      m.turkey_direction_hair_option4(),
+      m.turkey_direction_hair_option5(),
+      m.turkey_direction_hair_option6(),
+      m.turkey_direction_hair_option7(),
+      m.turkey_direction_hair_option8(),
     ],
   },
   {
-    title: "Репродуктивная медицина",
+    title: m.turkey_direction_ophthalmology_title(),
     options: [
-      "ЭКО (IVF)",
-      "ICSI / IMSI",
-      "PGT",
-      "Криоконсервация",
-      "Донорские программы",
-      "Диагностика бесплодия",
+      m.turkey_direction_ophthalmology_option1(),
+      m.turkey_direction_ophthalmology_option2(),
+      m.turkey_direction_ophthalmology_option3(),
+      m.turkey_direction_ophthalmology_option4(),
+      m.turkey_direction_ophthalmology_option5(),
+      m.turkey_direction_ophthalmology_option6(),
+      m.turkey_direction_ophthalmology_option7(),
+      m.turkey_direction_ophthalmology_option8(),
     ],
   },
   {
-    title: "Урология и андрология",
+    title: m.turkey_direction_plastic_title(),
     options: [
-      "Классический метод экстракорпорального оплодотворения ЭКО",
-      "ICSI / IMSI PICSI",
-      "Замораживание спермы, яйцеклеток и эмбрионов",
-      "Микро-TESE",
-      "Биопсия яичка",
-      "Лечение мужского бесплодия",
-      "Лечение эректильной дисфункции",
-      "Диагностика гормональных нарушений",
+      m.turkey_direction_plastic_option1(),
+      m.turkey_direction_plastic_option2(),
+      m.turkey_direction_plastic_option3(),
+      m.turkey_direction_plastic_option4(),
+      m.turkey_direction_plastic_option5(),
+      m.turkey_direction_plastic_option6(),
+      m.turkey_direction_plastic_option7(),
+      m.turkey_direction_plastic_option8(),
     ],
   },
   {
-    title: "Ортопедия и травматология",
+    title: m.turkey_direction_reproductive_title(),
     options: [
-      "Эндопротезирование суставов",
-      "Артроскопия",
-      "Лечение позвоночника",
-      "Реабилитация после травм",
+      m.turkey_direction_reproductive_option1(),
+      m.turkey_direction_reproductive_option2(),
+      m.turkey_direction_reproductive_option3(),
+      m.turkey_direction_reproductive_option4(),
+      m.turkey_direction_reproductive_option5(),
+      m.turkey_direction_reproductive_option6(),
     ],
   },
   {
-    title: "Неврология",
+    title: m.turkey_direction_urology_title(),
     options: [
-      "МРТ и КТ",
-      "ЭНМГ",
-      "Медикаментозная терапия",
-      "Лечение хронических болей",
-      "Второе медицинское мнение",
+      m.turkey_direction_urology_option1(),
+      m.turkey_direction_urology_option2(),
+      m.turkey_direction_urology_option3(),
+      m.turkey_direction_urology_option4(),
+      m.turkey_direction_urology_option5(),
+      m.turkey_direction_urology_option6(),
+      m.turkey_direction_urology_option7(),
+      m.turkey_direction_urology_option8(),
     ],
   },
   {
-    title: "Детская неврология и восстановление",
+    title: m.turkey_direction_orthopedics_title(),
     options: [
-      "Неврологическая диагностика детей",
-      "Реабилитационные программы",
-      "Физиотерапия",
-      "Эрготерапия",
-      "Логопедическая коррекция",
+      m.turkey_direction_orthopedics_option1(),
+      m.turkey_direction_orthopedics_option2(),
+      m.turkey_direction_orthopedics_option3(),
+      m.turkey_direction_orthopedics_option4(),
     ],
   },
   {
-    title: "Кардиология",
+    title: m.turkey_direction_neurology_title(),
     options: [
-      "ЭКГ",
-      "Холтер",
-      "Эхокардиография",
-      "Нагрузочные тесты",
-      "КТ и МРТ сердца",
-      "Медикаментозное лечение",
+      m.turkey_direction_neurology_option1(),
+      m.turkey_direction_neurology_option2(),
+      m.turkey_direction_neurology_option3(),
+      m.turkey_direction_neurology_option4(),
+      m.turkey_direction_neurology_option5(),
     ],
   },
   {
-    title: "Диагностика и чекапы",
+    title: m.turkey_direction_pediatric_title(),
     options: [
-      "Комплексные обследования",
-      "Лабораторные анализы",
-      "УЗИ",
-      "МРТ / КТ",
-      "Онкоскрининг",
-      "Индивидуальные программы",
+      m.turkey_direction_pediatric_option1(),
+      m.turkey_direction_pediatric_option2(),
+      m.turkey_direction_pediatric_option3(),
+      m.turkey_direction_pediatric_option4(),
+      m.turkey_direction_pediatric_option5(),
     ],
   },
-	{
-		title: "Бариатрическая хирургия",
-		options: [
-			"Желудочное шунтирование",
-			"Рукавная хирургия желудка",
-			"Мини-желудочное шунтирование"
-		]
-	}
+  {
+    title: m.turkey_direction_cardiology_title(),
+    options: [
+      m.turkey_direction_cardiology_option1(),
+      m.turkey_direction_cardiology_option2(),
+      m.turkey_direction_cardiology_option3(),
+      m.turkey_direction_cardiology_option4(),
+      m.turkey_direction_cardiology_option5(),
+      m.turkey_direction_cardiology_option6(),
+    ],
+  },
+  {
+    title: m.turkey_direction_diagnostics_title(),
+    options: [
+      m.turkey_direction_diagnostics_option1(),
+      m.turkey_direction_diagnostics_option2(),
+      m.turkey_direction_diagnostics_option3(),
+      m.turkey_direction_diagnostics_option4(),
+      m.turkey_direction_diagnostics_option5(),
+      m.turkey_direction_diagnostics_option6(),
+    ],
+  },
+  {
+    title: m.turkey_direction_bariatric_title(),
+    options: [
+      m.turkey_direction_bariatric_option1(),
+      m.turkey_direction_bariatric_option2(),
+      m.turkey_direction_bariatric_option3(),
+    ],
+  },
 ];
 </script>
 
@@ -172,7 +173,9 @@ const turkeyDirections = [
         :key="direction.title"
         class=""
       >
-        <AccordionTrigger class="font-normal flex flex-row gap-4 items-center justify-start text-xl">
+        <AccordionTrigger
+          class="font-normal flex flex-row gap-4 items-center justify-start text-xl"
+        >
           <div class="p-2 rounded-md bg-primary/10">
             <SquarePlus class="text-primary/70" />
           </div>

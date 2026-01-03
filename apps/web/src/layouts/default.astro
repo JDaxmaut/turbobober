@@ -1,10 +1,10 @@
 ---
-import { ScrollArea } from "@/components/ui/scroll-area";
 import "../styles/global.css";
 import Header from "../components/header.astro";
 import DialogProvider from "@/components/dialog-provider.vue";
 import Footer from "../components/footer.astro";
 import CookieBanner from "@/components/cookie-banner.vue";
+import { m } from "@/paraglide/messages";
 
 // import { PayloadSDK } from "@payloadcms/sdk";
 // import type { Config } from "@repo/cms";
@@ -24,17 +24,15 @@ import CookieBanner from "@/components/cookie-banner.vue";
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{m.site_title()}</title>
 	</head>
 	<body class="antialiased">
 		<DialogProvider client:load>
-			<!-- <ScrollArea client:load class="h-full"> -->
-				<Header />
-				<main class="max-w-screen overflow-x-hidden">
-					<slot />
-				</main>
-				<Footer />
-			<!-- </ScrollArea> -->
+			<Header />
+			<main class="max-w-screen overflow-x-hidden">
+				<slot />
+			</main>
+			<Footer />
 			<CookieBanner client:load />
 		</DialogProvider>
 	</body>

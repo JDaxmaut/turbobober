@@ -5,6 +5,7 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import AutoScroll from "embla-carousel-auto-scroll";
+import { m } from "@/paraglide/messages";
 </script>
 
 <template>
@@ -29,7 +30,7 @@ import AutoScroll from "embla-carousel-auto-scroll";
         <div
           class="w-64 h-48 flex items-center justify-center bg-green-300 rounded-md"
         >
-          institution {{ i }}
+          {{ m.institution_label({ index: i }) }}
         </div>
       </CarouselItem>
     </CarouselContent>

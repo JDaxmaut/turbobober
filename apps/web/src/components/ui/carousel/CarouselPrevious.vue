@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-vue-next"
 import { cn } from "@/lib/utils"
 import { Button } from '@/components/ui/button'
 import { useCarousel } from "./useCarousel"
+import { m } from "@/paraglide/messages"
 
 const props = withDefaults(defineProps<{
   variant?: ButtonVariants["variant"]
@@ -35,7 +36,7 @@ const { orientation, canScrollPrev, scrollPrev } = useCarousel()
   >
     <slot>
       <ArrowLeft />
-      <span class="sr-only">Previous Slide</span>
+      <span class="sr-only">{{ m.carousel_prev_label() }}</span>
     </slot>
   </Button>
 </template>

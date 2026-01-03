@@ -1,5 +1,9 @@
 ---
-import Page from "../index.astro"
+import Page from "../index.astro";
+import { ensureValidLocale } from "@/lib/ensure-valid-locale";
+
+const notFound = ensureValidLocale(Astro.params.locale);
+if (notFound) return notFound;
 ---
 
 <Page />

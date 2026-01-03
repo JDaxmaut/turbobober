@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
 import { localizeHref } from "@/paraglide/runtime";
+import { m } from "@/paraglide/messages";
 </script>
 
 <template>
@@ -21,7 +22,7 @@ import { localizeHref } from "@/paraglide/runtime";
             :href="localizeHref('/#format')"
             :class="cn(navigationMenuTriggerStyle())"
           >
-            Формат работы
+            {{ m.nav_format() }}
           </a>
         </NavigationMenuLink>
       </NavigationMenuItem>
@@ -31,7 +32,7 @@ import { localizeHref } from "@/paraglide/runtime";
             :href="localizeHref('/#directions')"
             :class="cn(navigationMenuTriggerStyle())"
           >
-						Наши направления
+            {{ m.nav_directions() }}
           </a>
         </NavigationMenuLink>
       </NavigationMenuItem>
@@ -41,7 +42,7 @@ import { localizeHref } from "@/paraglide/runtime";
             :href="localizeHref('/#pricing')"
             :class="cn(navigationMenuTriggerStyle())"
           >
-						Прайс
+            {{ m.nav_pricing() }}
           </a>
         </NavigationMenuLink>
       </NavigationMenuItem>
@@ -51,7 +52,7 @@ import { localizeHref } from "@/paraglide/runtime";
             :href="localizeHref('/contacts')"
             :class="cn(navigationMenuTriggerStyle())"
           >
-            Контакты
+            {{ m.nav_contacts() }}
           </a>
         </NavigationMenuLink>
       </NavigationMenuItem>

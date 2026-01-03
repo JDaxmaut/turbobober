@@ -3,48 +3,51 @@ import LocaleSwitcher from "./locale-switcher.vue";
 import Logo from "./logo.astro";
 import { Mail, MapPin, Phone } from "lucide-vue-next";
 import { localizeHref } from "@/paraglide/runtime";
+import { m } from "@/paraglide/messages";
 ---
 
 <footer class="bg-primary/10 py-16 px-2 lg:px-0">
 	<div class="container mx-auto flex flex-col-reverse lg:flex-row pb-8">
 		<section class="flex flex-col lg:flex-row gap-4 grow m-0 *:flex-1">
 			<div class="w-fit">
-				<h3 class="text-xl mb-8">Company</h3>
+				<h3 class="text-xl mb-8">{m.footer_company_title()}</h3>
 				<nav>
 					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
 						<li>
 							<a class="link" href={localizeHref("/#format")}>
-								Формат работы
+								{m.nav_format()}
 							</a>
 						</li>
 						<li>
 							<a class="link" href={localizeHref("/#directions")}>
-								Наши направления
+								{m.nav_directions()}
 							</a>
 						</li>
 						<li>
-							<a class="link" href={localizeHref("/#pricing")}>Прайс</a>
+							<a class="link" href={localizeHref("/#pricing")}>
+								{m.nav_pricing()}
+							</a>
 						</li>
 						<li>
 							<a class="link" href={localizeHref("/contacts")}>
-								Контакты
+								{m.nav_contacts()}
 							</a>
 						</li>
 					</ul>
 				</nav>
 			</div>
 			<div class="w-fit">
-				<h3 class="text-xl mb-8">Documents</h3>
+				<h3 class="text-xl mb-8">{m.footer_documents_title()}</h3>
 				<nav>
 					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
 						<li>
-							<a class="link" href="#"> Policy </a>
+							<a class="link" href="#">{m.footer_policy_link()}</a>
 						</li>
 						<li>
-							<a class="link" href="#"> Terms of service </a>
+							<a class="link" href="#">{m.footer_terms_link()}</a>
 						</li>
 						<li>
-							<a class="link" href="#"> User agreement </a>
+							<a class="link" href="#">{m.footer_user_agreement_link()}</a>
 						</li>
 					</ul>
 				</nav>
@@ -58,9 +61,9 @@ import { localizeHref } from "@/paraglide/runtime";
 					</div>
 
 					<p class="text-text-muted text-lg">
-						ООО Велнес Юг
+						{m.footer_company_name()}
 						<br />
-						ИНН
+						{m.footer_company_inn()}
 					</p>
 				</div>
 				<ul class="[&_a]:text-lg space-y-2">
@@ -78,7 +81,7 @@ import { localizeHref } from "@/paraglide/runtime";
 					</li>
 					<li class="flex items-center gap-2">
 						<MapPin class="stroke-primary" />
-						<span class="text-text-muted">address</span>
+						<span class="text-text-muted">{m.footer_address_label()}</span>
 					</li>
 				</ul>
 			</div>
@@ -88,7 +91,7 @@ import { localizeHref } from "@/paraglide/runtime";
 		<div
 			class="container mx-auto flex flex-col lg:flex-row justify-between items-center"
 		>
-			<p class="text-text-muted text-base">Все права защищены</p>
+			<p class="text-text-muted text-base">{m.footer_rights_reserved()}</p>
 			<LocaleSwitcher client:load />
 		</div>
 	</div>

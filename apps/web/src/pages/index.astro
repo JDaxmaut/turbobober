@@ -4,429 +4,428 @@ import FaqSection from "../components/main/FaqSection.vue";
 import ContactUsButton from "../components/contact-us-button.vue";
 import HeroSection from "../components/main/Hero.astro";
 import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardFooter,
-	CardHeader,
-	CardTitle,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import { Check, SquarePlus, Coins, TimerOff, Zap } from "lucide-vue-next";
 import RussianDirectionsCard from "@/components/directions/RussianDirectionsCard.vue";
 import TurkeyDirectionsCard from "@/components/directions/TurkeyDirectionsCard.vue";
+import { m } from "@/paraglide/messages";
 
 const otherDirections = [
-	"Второе медицинское мнение",
-	"Расчёт ожидаемой стоимости плана лечения",
-	"Организация консультаций врачей",
-	"Услуги наземной и воздушной «Скорой помощи»",
-	"Бронирование отелей",
-	"Организация трансфера в/из аэропорта",
-	"Многоязычный персонал",
-	"Перевод медицинских документов",
-	"Поддержка при госпитализации в клинику, выписке и в течение лечения",
-	"Сопровождение переводчика в клиниках",
-	"Другие услуги доступны по запросу – спросите сейчас",
+  m.other_direction_second_opinion(),
+  m.other_direction_cost_estimate(),
+  m.other_direction_consultations(),
+  m.other_direction_ambulance(),
+  m.other_direction_hotels(),
+  m.other_direction_transfer(),
+  m.other_direction_multilingual_staff(),
+  m.other_direction_translate_docs(),
+  m.other_direction_hospital_support(),
+  m.other_direction_interpreter(),
+  m.other_direction_other_services(),
 ];
 
 const reviews = [
-	{
-		name: "John Doe",
-		date_created: "2023-01-01",
-		heading: "Лечебные курорты",
-		text: "Вы получаете персональные рекомендации с учетом вашего состояния здоровья и медицинских показаний",
-	},
-	{
-		name: "John Doe",
-		date_created: "2023-01-01",
-		heading: "Лечебные курорты",
-		text: "Вы получаете персональные рекомендации с учетом вашего состояния здоровья и медицинских показаний",
-	},
-	{
-		name: "John Doe",
-		date_created: "2023-01-01",
-		heading: "Лечебные курорты",
-		text: "Вы получаете персональные рекомендации с учетом вашего состояния здоровья и медицинских показаний",
-	},
+  {
+    name: m.review_name(),
+    date_created: m.review_date(),
+    heading: m.review_heading(),
+    text: m.review_text(),
+  },
+  {
+    name: m.review_name(),
+    date_created: m.review_date(),
+    heading: m.review_heading(),
+    text: m.review_text(),
+  },
+  {
+    name: m.review_name(),
+    date_created: m.review_date(),
+    heading: m.review_heading(),
+    text: m.review_text(),
+  },
 ];
 ---
 
 <DefaultLayout>
-	<HeroSection />
-	<section
-		id="format"
-		aria-labelledby="format-label"
-		class="container mx-auto space-y-18"
-	>
-		<div class="text-center">
-			<h2 id="format-label" class="mb-4">Формат работы</h2>
-			<p>
-				Поэтапный процесс, обеспечивающий прозрачность, эффективность и ваше
-				спокойствие на каждом шагу.
-			</p>
-		</div>
+  <HeroSection />
+  <section
+    id="format"
+    aria-labelledby="format-label"
+    class="container mx-auto space-y-18"
+  >
+    <div class="text-center">
+      <h2 id="format-label" class="mb-4">{m.format_title()}</h2>
+      <p>
+        {m.format_intro()}
+      </p>
+    </div>
 
-		<div class="grid grid-cols-5 gap-8">
-			<Card>
-				<CardHeader class="flex flex-row justify-center items-center">
-					<div
-						class="size-16 rounded-full bg-primary/10 p-2 flex items-center justify-center text-3xl text-primary"
-					>
-						1
-					</div>
-				</CardHeader>
-				<CardContent>
-					<CardTitle class="text-3xl mb-2">Персональная консультация</CardTitle>
-					<CardDescription class="text-lg">
-						Анализ вашей ситуации, сбор анамнеза и определение целей.
-					</CardDescription>
-				</CardContent>
-			</Card>
-			<Card>
-				<CardHeader class="flex flex-row justify-center items-center">
-					<div
-						class="size-16 rounded-full bg-primary/10 p-2 flex items-center justify-center text-3xl text-primary"
-					>
-						2
-					</div>
-				</CardHeader>
-				<CardContent>
-					<CardTitle class="text-3xl mb-2">Подбор решений</CardTitle>
-					<CardDescription class="text-lg">
-						Поиск клиник и врачей в РФ или Турции, соответствующих вашему
-						случаю.
-					</CardDescription>
-				</CardContent>
-			</Card>
-			<Card>
-				<CardHeader class="flex flex-row justify-center items-center">
-					<div
-						class="size-16 rounded-full bg-primary/10 p-2 flex items-center justify-center text-3xl text-primary"
-					>
-						3
-					</div>
-				</CardHeader>
-				<CardContent>
-					<CardTitle class="text-3xl mb-2">Согласование плана</CardTitle>
-					<CardDescription class="text-lg">
-						Утверждение бюджета, сроков и логистики.
-					</CardDescription>
-				</CardContent>
-			</Card>
-			<Card>
-				<CardHeader class="flex flex-row justify-center items-center">
-					<div
-						class="size-16 rounded-full bg-primary/10 p-2 flex items-center justify-center text-3xl text-primary"
-						80
-					>
-						4
-					</div>
-				</CardHeader>
-				<CardContent>
-					<CardTitle class="text-3xl mb-2">Организация</CardTitle>
-					<CardDescription class="text-lg">
-						Запись на прием, трансфер, перевод, решение вопросов на месте.
-					</CardDescription>
-				</CardContent>
-			</Card>
-			<Card>
-				<CardHeader class="flex flex-row justify-center items-center">
-					<div
-						class="size-16 rounded-full bg-primary/10 p-2 flex items-center justify-center text-3xl text-primary"
-					>
-						5
-					</div>
-				</CardHeader>
-				<CardContent>
-					<CardTitle class="text-3xl mb-2">Контроль</CardTitle>
-					<CardDescription class="text-lg"
-						>Мониторинг процесса лечения и результатов после возвращения.</CardDescription
-					>
-				</CardContent>
-			</Card>
-		</div>
-		<div class="rounded-xl bg-primary/10 p-12 size-full flex flex-row gap-8">
-			<div class="w-1/3">
-				<h2 class="mb-4 text-4xl">
-					Для кого этот формат <br />
-					<span class="text-destructive"> не подойдет </span>
-				</h2>
-				<p>
-					Мой подход ориентирован на качество, осознанность и долгосрочный
-					результат. Мы вряд ли сработаемся, если вы ищете:
-				</p>
-			</div>
-			<div class="w-2/3 grid grid-cols-3 gap-4">
-				<Card class="shadow-none border-none">
-					<CardHeader class="flex flex-row justify-between items-center">
-						<Coins class="text-primary/40 size-10" />
-					</CardHeader>
-					<CardContent>
-						<CardTitle class="text-3xl mb-2">Только дешевизна</CardTitle>
-						<CardDescription class="text-lg"
-							>Поиск самого дешевого решения в ущерб качеству и безопасности.</CardDescription
-						>
-					</CardContent>
-				</Card>
-				<Card class="shadow-none border-none">
-					<CardHeader class="flex flex-row justify-between items-center">
-						<TimerOff class="text-primary/40 size-10" />
-					</CardHeader>
-					<CardContent>
-						<CardTitle class="text-3xl mb-2">Спешка без анализа</CardTitle>
-						<CardDescription class="text-lg"
-							>Желание сделать выбор "вчера" без глубокого анализа медицинской
-							ситуации.</CardDescription
-						>
-					</CardContent>
-				</Card>
-				<Card class="shadow-none border-none">
-					<CardHeader class="flex flex-row justify-between items-center">
-						<Zap class="text-primary/40 size-10" />
-					</CardHeader>
-					<CardContent>
-						<CardTitle class="text-3xl mb-2">Мгновенный результат</CardTitle>
-						<CardDescription class="text-lg"
-							>Давление с целью получения немедленного чуда без необходимой
-							подготовки.</CardDescription
-						>
-					</CardContent>
-				</Card>
-			</div>
-		</div>
-	</section>
-	<section class="container mx-auto">
-		<div class="text-center mx-auto max-w-5xl space-y-12">
-			<h2>Ваше здоровье требует профессионального подхода</h2>
-			<p>
-				Если вам важно принять обоснованное медицинское решение и пройти путь
-				лечения с профессиональным сопровождением - вы можете обратиться за
-				персональной консультацией.
-			</p>
-			<ContactUsButton class="page-button" client:load>
-				Получить персональную консультацию
-			</ContactUsButton>
-			<p class="text-base mt-2">* Консультация конфиденциальна</p>
-		</div>
-	</section>
+    <div class="grid grid-cols-5 gap-8">
+      <Card>
+        <CardHeader class="flex flex-row justify-center items-center">
+          <div
+            class="size-16 rounded-full bg-primary/10 p-2 flex items-center justify-center text-3xl text-primary"
+          >
+            1
+          </div>
+        </CardHeader>
+        <CardContent>
+          <CardTitle class="text-3xl mb-2">{m.format_step1_title()}</CardTitle>
+          <CardDescription class="text-lg">
+            {m.format_step1_desc()}
+          </CardDescription>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader class="flex flex-row justify-center items-center">
+          <div
+            class="size-16 rounded-full bg-primary/10 p-2 flex items-center justify-center text-3xl text-primary"
+          >
+            2
+          </div>
+        </CardHeader>
+        <CardContent>
+          <CardTitle class="text-3xl mb-2">{m.format_step2_title()}</CardTitle>
+          <CardDescription class="text-lg">
+            {m.format_step2_desc()}
+          </CardDescription>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader class="flex flex-row justify-center items-center">
+          <div
+            class="size-16 rounded-full bg-primary/10 p-2 flex items-center justify-center text-3xl text-primary"
+          >
+            3
+          </div>
+        </CardHeader>
+        <CardContent>
+          <CardTitle class="text-3xl mb-2">{m.format_step3_title()}</CardTitle>
+          <CardDescription class="text-lg">
+            {m.format_step3_desc()}
+          </CardDescription>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader class="flex flex-row justify-center items-center">
+          <div
+            class="size-16 rounded-full bg-primary/10 p-2 flex items-center justify-center text-3xl text-primary"
+            80
+          >
+            4
+          </div>
+        </CardHeader>
+        <CardContent>
+          <CardTitle class="text-3xl mb-2">{m.format_step4_title()}</CardTitle>
+          <CardDescription class="text-lg">
+            {m.format_step4_desc()}
+          </CardDescription>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader class="flex flex-row justify-center items-center">
+          <div
+            class="size-16 rounded-full bg-primary/10 p-2 flex items-center justify-center text-3xl text-primary"
+          >
+            5
+          </div>
+        </CardHeader>
+        <CardContent>
+          <CardTitle class="text-3xl mb-2">{m.format_step5_title()}</CardTitle>
+          <CardDescription class="text-lg">
+            {m.format_step5_desc()}
+          </CardDescription>
+        </CardContent>
+      </Card>
+    </div>
+    <div class="rounded-xl bg-primary/10 p-12 size-full flex flex-row gap-8">
+      <div class="w-1/3">
+        <h2 class="mb-4 text-4xl">
+          {m.format_not_for_title()}
+          <br />
+          <span class="text-destructive">{m.format_not_for_emphasis()}</span>
+        </h2>
+        <p>
+          {m.format_not_for_intro()}
+        </p>
+      </div>
+      <div class="w-2/3 grid grid-cols-3 gap-4">
+        <Card class="shadow-none border-none">
+          <CardHeader class="flex flex-row justify-between items-center">
+            <Coins class="text-primary/40 size-10" />
+          </CardHeader>
+          <CardContent>
+            <CardTitle class="text-3xl mb-2">
+              {m.format_not_for_card1_title()}
+            </CardTitle>
+            <CardDescription class="text-lg">
+              {m.format_not_for_card1_desc()}
+            </CardDescription>
+          </CardContent>
+        </Card>
+        <Card class="shadow-none border-none">
+          <CardHeader class="flex flex-row justify-between items-center">
+            <TimerOff class="text-primary/40 size-10" />
+          </CardHeader>
+          <CardContent>
+            <CardTitle class="text-3xl mb-2">
+              {m.format_not_for_card2_title()}
+            </CardTitle>
+            <CardDescription class="text-lg">
+              {m.format_not_for_card2_desc()}
+            </CardDescription>
+          </CardContent>
+        </Card>
+        <Card class="shadow-none border-none">
+          <CardHeader class="flex flex-row justify-between items-center">
+            <Zap class="text-primary/40 size-10" />
+          </CardHeader>
+          <CardContent>
+            <CardTitle class="text-3xl mb-2">
+              {m.format_not_for_card3_title()}
+            </CardTitle>
+            <CardDescription class="text-lg">
+              {m.format_not_for_card3_desc()}
+            </CardDescription>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  </section>
+  <section class="container mx-auto">
+    <div class="text-center mx-auto max-w-5xl space-y-12">
+      <h2>{m.health_title()}</h2>
+      <p>
+        {m.health_desc()}
+      </p>
+      <ContactUsButton class="page-button" client:load>
+        {m.health_cta()}
+      </ContactUsButton>
+      <p class="text-base mt-2">{m.health_note()}</p>
+    </div>
+  </section>
 
-	<section
-		class="container mx-auto space-y-18"
-		id="directions"
-		aria-labelledby="directions-label"
-	>
-		<div class="text-center">
-			<h2 id="directions-label" class="mb-4">Направления работы</h2>
-			<p>
-				Мы предлагаем профессионалное сопровождение и доступ к передовым
-				медицинским технологиям в лучших клиниках Турции и ведущих центрах
-				России.
-			</p>
-		</div>
+  <section
+    class="container mx-auto space-y-18"
+    id="directions"
+    aria-labelledby="directions-label"
+  >
+    <div class="text-center">
+      <h2 id="directions-label" class="mb-4">{m.directions_title()}</h2>
+      <p>
+        {m.directions_desc()}
+      </p>
+    </div>
 
-		<div class="flex flex-row gap-24">
-			<div class="w-4/7">
-				<h3 class="text-3xl mb-8">Медицина в Турции</h3>
-				<TurkeyDirectionsCard client:load />
-			</div>
-			<div class="w-3/7 space-y-12">
-				<h3 class="text-3xl mb-8">Восстановление на юге России</h3>
-				<RussianDirectionsCard client:load />
-				<h3 class="text-3xl my-8">Другие услуги</h3>
-				<Card class="p-4 bg-bg">
-					<ul class="divide-y divide-primary/20">
-						{
-							otherDirections.map((direction) => (
-								<li class="flex flex-row gap-4 items-center text-xl p-4">
-									<div class="p-2 rounded-md bg-primary/10">
-										<SquarePlus class="text-primary/70" />
-									</div>
-									<span>{direction}</span>
-								</li>
-							))
-						}
-					</ul>
-				</Card>
-			</div>
-		</div>
-	</section>
+    <div class="flex flex-row gap-24">
+      <div class="w-4/7">
+        <h3 class="text-3xl mb-8">{m.directions_turkey_title()}</h3>
+        <TurkeyDirectionsCard client:load />
+      </div>
+      <div class="w-3/7 space-y-12">
+        <h3 class="text-3xl mb-8">{m.directions_russia_title()}</h3>
+        <RussianDirectionsCard client:load />
+        <h3 class="text-3xl my-8">{m.directions_other_title()}</h3>
+        <Card class="p-4 bg-bg">
+          <ul class="divide-y divide-primary/20">
+            {
+              otherDirections.map((direction) => (
+                <li class="flex flex-row gap-4 items-center text-xl p-4">
+                  <div class="p-2 rounded-md bg-primary/10">
+                    <SquarePlus class="text-primary/70" />
+                  </div>
+                  <span>{direction}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </Card>
+      </div>
+    </div>
+  </section>
 
-	<section class="bg-primary/10">
-		<div
-			class="container mx-auto flex flex-row items-center justify-between py-16"
-		>
-			<div>
-				<h2 class="mb-2 text-4xl">Не нашли нужное направление?</h2>
-				<p>Свяжитесь с нами для индивидуального подбора клиники и врача</p>
-			</div>
-			<ContactUsButton class="page-button" client:load>
-				Получить консультацию
-			</ContactUsButton>
-		</div>
-	</section>
+  <section class="bg-primary/10">
+    <div
+      class="container mx-auto flex flex-row items-center justify-between py-16"
+    >
+      <div>
+        <h2 class="mb-2 text-4xl">{m.directions_cta_title()}</h2>
+        <p>{m.directions_cta_desc()}</p>
+      </div>
+      <ContactUsButton class="page-button" client:load>
+        {m.directions_cta_button()}
+      </ContactUsButton>
+    </div>
+  </section>
 
-	<section
-		class="container mx-auto space-y-18"
-		id="pricing"
-		aria-labelledby="pricing-label"
-	>
-		<div class="text-center">
-			<h2 id="pricing-label" class="mb-4">Прайс на услуги</h2>
-			<p>Прозрачное ценообразование для вашего спокойствия и здоровья.</p>
-		</div>
+  <section
+    class="container mx-auto space-y-18"
+    id="pricing"
+    aria-labelledby="pricing-label"
+  >
+    <div class="text-center">
+      <h2 id="pricing-label" class="mb-4">{m.pricing_title()}</h2>
+      <p>{m.pricing_desc()}</p>
+    </div>
 
-		<div class="grid grid-cols-3 gap-8">
-			<Card class="flex flex-col gap-12">
-				<CardHeader class="space-y-4">
-					<CardTitle class="text-2xl">Первичная консультация</CardTitle>
-					<span class="text-primary font-bold text-5xl">Бесплатно</span>
-					<p class="text-xl">30 минут онлайн</p>
-				</CardHeader>
-				<CardContent>
-					<ul class="space-y-8">
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" />
-							</div>
-							<span class="text-xl">Знакомство с ситуацией</span>
-						</li>
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" />
-							</div>
-							<span class="text-xl">Определение маршрута лечения</span>
-						</li>
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" />
-							</div>
-							<span class="text-xl">Ответы на вопросы</span>
-						</li>
-					</ul>
-				</CardContent>
-				<CardFooter class="mt-auto">
-					<ContactUsButton
-						class="page-button bg-primary/10 **:text-text-dark hover:bg-primary/20 w-full mx-auto"
-						client:load
-					>
-						Записаться
-					</ContactUsButton>
-				</CardFooter>
-			</Card>
-			<Card class="flex flex-col gap-12 scale-105 border-3 border-primary/40">
-				<CardHeader class="space-y-4">
-					<CardTitle class="text-2xl"
-						>Подбор учреждения под ваш запрос</CardTitle
-					>
-					<span class="font-bold text-5xl">10 000 ₽</span>
-					<p class="text-xl">Комплексное решение</p>
-				</CardHeader>
-				<CardContent>
-					<ul class="space-y-8">
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" />
-							</div>
-							<span class="text-xl">Анализ клиник (РФ / Турция)</span>
-						</li>
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" />
-							</div>
-							<span class="text-xl">Переговоры с врачами</span>
-						</li>
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" />
-							</div>
-							<span class="text-xl">Составление плана лечения</span>
-						</li>
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" />
-							</div>
-							<span class="text-xl">Расчет сметы</span>
-						</li>
-					</ul>
-				</CardContent>
-				<CardFooter class="mt-auto">
-					<ContactUsButton class="page-button w-full mx-auto" client:load>
-						Заказать подбор
-					</ContactUsButton>
-				</CardFooter>
-			</Card>
-			<Card class="flex flex-col gap-12">
-				<CardHeader class="space-y-4">
-					<CardTitle class="text-2xl">Дальнейшее сопровождение</CardTitle>
-					<span class="font-bold text-5xl">Индивидуально</span>
-					<p class="text-xl">Персональный проект</p>
-				</CardHeader>
-				<CardContent>
-					<ul class="space-y-8">
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" />
-							</div>
-							<span class="text-xl">Организация поездки под ключ</span>
-						</li>
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" />
-							</div>
-							<span class="text-xl">Контроль всех этапов</span>
-						</li>
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" />
-							</div>
-							<span class="text-xl">Личная связь 24/7</span>
-						</li>
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" />
-							</div>
-							<span class="text-xl">Решение форс-мажоров</span>
-						</li>
-					</ul>
-				</CardContent>
-				<CardFooter class="mt-auto">
-					<ContactUsButton
-						class="page-button bg-primary/10 **:text-text-dark hover:bg-primary/20 w-full mx-auto"
-						client:load
-					>
-						Обсудить детали
-					</ContactUsButton>
-				</CardFooter>
-			</Card>
-		</div>
-		<p class="text-base text-center">
-			* Стоимость услуг может варьироваться в зависимости от сложности случая и
-			выбранной страны лечения. <br />Все детали фиксируются в договоре перед
-			началом работы.
-		</p>
-	</section>
+    <div class="grid grid-cols-3 gap-8">
+      <Card class="flex flex-col gap-12">
+        <CardHeader class="space-y-4">
+          <CardTitle class="text-2xl">{m.pricing_basic_title()}</CardTitle>
+          <span class="text-primary font-bold text-5xl">
+            {m.pricing_basic_price()}
+          </span>
+          <p class="text-xl">{m.pricing_basic_duration()}</p>
+        </CardHeader>
+        <CardContent>
+          <ul class="space-y-8">
+            <li class="flex gap-4 items-center flex-row">
+              <div
+                class="p-1 rounded-full bg-primary flex items-center justify-center"
+              >
+                <Check class="text-text-light size-5" />
+              </div>
+              <span class="text-xl">{m.pricing_basic_feature1()}</span>
+            </li>
+            <li class="flex gap-4 items-center flex-row">
+              <div
+                class="p-1 rounded-full bg-primary flex items-center justify-center"
+              >
+                <Check class="text-text-light size-5" />
+              </div>
+              <span class="text-xl">{m.pricing_basic_feature2()}</span>
+            </li>
+            <li class="flex gap-4 items-center flex-row">
+              <div
+                class="p-1 rounded-full bg-primary flex items-center justify-center"
+              >
+                <Check class="text-text-light size-5" />
+              </div>
+              <span class="text-xl">{m.pricing_basic_feature3()}</span>
+            </li>
+          </ul>
+        </CardContent>
+        <CardFooter class="mt-auto">
+          <ContactUsButton
+            class="page-button bg-primary/10 **:text-text-dark hover:bg-primary/20 w-full mx-auto"
+            client:load
+          >
+            {m.pricing_basic_button()}
+          </ContactUsButton>
+        </CardFooter>
+      </Card>
+      <Card class="flex flex-col gap-12 scale-105 border-3 border-primary/40">
+        <CardHeader class="space-y-4">
+          <CardTitle class="text-2xl">{m.pricing_standard_title()}</CardTitle>
+          <span class="font-bold text-5xl">{m.pricing_standard_price()}</span>
+          <p class="text-xl">{m.pricing_standard_duration()}</p>
+        </CardHeader>
+        <CardContent>
+          <ul class="space-y-8">
+            <li class="flex gap-4 items-center flex-row">
+              <div
+                class="p-1 rounded-full bg-primary flex items-center justify-center"
+              >
+                <Check class="text-text-light size-5" />
+              </div>
+              <span class="text-xl">{m.pricing_standard_feature1()}</span>
+            </li>
+            <li class="flex gap-4 items-center flex-row">
+              <div
+                class="p-1 rounded-full bg-primary flex items-center justify-center"
+              >
+                <Check class="text-text-light size-5" />
+              </div>
+              <span class="text-xl">{m.pricing_standard_feature2()}</span>
+            </li>
+            <li class="flex gap-4 items-center flex-row">
+              <div
+                class="p-1 rounded-full bg-primary flex items-center justify-center"
+              >
+                <Check class="text-text-light size-5" />
+              </div>
+              <span class="text-xl">{m.pricing_standard_feature3()}</span>
+            </li>
+            <li class="flex gap-4 items-center flex-row">
+              <div
+                class="p-1 rounded-full bg-primary flex items-center justify-center"
+              >
+                <Check class="text-text-light size-5" />
+              </div>
+              <span class="text-xl">{m.pricing_standard_feature4()}</span>
+            </li>
+          </ul>
+        </CardContent>
+        <CardFooter class="mt-auto">
+          <ContactUsButton class="page-button w-full mx-auto" client:load>
+            {m.pricing_standard_button()}
+          </ContactUsButton>
+        </CardFooter>
+      </Card>
+      <Card class="flex flex-col gap-12">
+        <CardHeader class="space-y-4">
+          <CardTitle class="text-2xl">{m.pricing_premium_title()}</CardTitle>
+          <span class="font-bold text-5xl">{m.pricing_premium_price()}</span>
+          <p class="text-xl">{m.pricing_premium_duration()}</p>
+        </CardHeader>
+        <CardContent>
+          <ul class="space-y-8">
+            <li class="flex gap-4 items-center flex-row">
+              <div
+                class="p-1 rounded-full bg-primary flex items-center justify-center"
+              >
+                <Check class="text-text-light size-5" />
+              </div>
+              <span class="text-xl">{m.pricing_premium_feature1()}</span>
+            </li>
+            <li class="flex gap-4 items-center flex-row">
+              <div
+                class="p-1 rounded-full bg-primary flex items-center justify-center"
+              >
+                <Check class="text-text-light size-5" />
+              </div>
+              <span class="text-xl">{m.pricing_premium_feature2()}</span>
+            </li>
+            <li class="flex gap-4 items-center flex-row">
+              <div
+                class="p-1 rounded-full bg-primary flex items-center justify-center"
+              >
+                <Check class="text-text-light size-5" />
+              </div>
+              <span class="text-xl">{m.pricing_premium_feature3()}</span>
+            </li>
+            <li class="flex gap-4 items-center flex-row">
+              <div
+                class="p-1 rounded-full bg-primary flex items-center justify-center"
+              >
+                <Check class="text-text-light size-5" />
+              </div>
+              <span class="text-xl">{m.pricing_premium_feature4()}</span>
+            </li>
+          </ul>
+        </CardContent>
+        <CardFooter class="mt-auto">
+          <ContactUsButton
+            class="page-button bg-primary/10 **:text-text-dark hover:bg-primary/20 w-full mx-auto"
+            client:load
+          >
+            {m.pricing_premium_button()}
+          </ContactUsButton>
+        </CardFooter>
+      </Card>
+    </div>
+    <p class="text-base text-center">
+      {m.pricing_note_line1()}
+      <br />
+      {m.pricing_note_line2()}
+    </p>
+  </section>
 
-	<FaqSection client:load />
+  <FaqSection client:load />
 </DefaultLayout>

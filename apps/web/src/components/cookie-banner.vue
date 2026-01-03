@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 import { Button } from "@/components/ui/button";
+import { m } from "@/paraglide/messages";
 
 const cookieName = "cookie_consent";
 const isVisible = ref(false);
@@ -64,12 +65,12 @@ onMounted(() => {
         class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
       >
         <div class="text-lg text-foreground">
-          Мы используем cookies для аналитики и улучшения сервиса.
+          {{ m.cookie_banner_text() }}
         </div>
         <div class="flex md:justify-end">
-          <Button type="button" size="lg" @click="acceptCookies"
-            >Принять</Button
-          >
+          <Button type="button" size="lg" @click="acceptCookies">
+            {{ m.cookie_accept_button() }}
+          </Button>
         </div>
       </div>
     </div>
