@@ -4,125 +4,193 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from '@/components/ui/accordion'
+} from "@/components/ui/accordion";
 import ContactUsButton from "../contact-us-button.vue";
-import { Card } from '@/components/ui/card'
+import { Card } from "@/components/ui/card";
 
+const faq = [
+  {
+    question: "Почему Турция популярна для лечения?",
+    answer: `Турция — один из мировых лидеров медицинского туризма благодаря:
+• современным клиникам международного уровня
+• врачам с европейским и американским образованием
+• высокому уровню сервиса
+• конкурентным ценам`,
+  },
+  {
+    question: "Какие направления лечения в Турции наиболее востребованы?",
+    answer: `Репродуктивная медицина (ЭКО)
+Эстетическая и пластическая хирургия
+Стоматология
+Ортопедия и травматология
+Кардиология
+Онкология
+Check-up программы`,
+  },
+  {
+    question: "Сколько стоит лечение в Турции?",
+    answer: `Стоимость зависит от диагноза, клиники и объёма лечения. 
+В большинстве случаев лечение в Турции обходится на 30–60% дешевле, чем в странах ЕС и США при сопоставимом качестве.`,
+  },
+  {
+    question: "Нужно ли знание языка для лечения в Турции?",
+    answer: `Нет. Мы организуем медицинское сопровождение и перевод на всех этапах: от консультаций до выписки.`,
+  },
+  {
+    question: "Подходит ли юг России для восстановления после операций?",
+    answer: `Да. Многие санатории и клиники специализируются именно на восстановлении и реабилитации после хирургических вмешательств, травм и тяжёлых заболеваний.`,
+  },
+  {
+    question: "Можно ли поехать на оздоровление с семьёй?",
+    answer: `Да, большинство санаториев предлагают семейное размещение и программы для сопровождающих.`,
+  },
+  {
+    question: "А если мне не подойдёт предложенная клиника?",
+    answer: `Мы предлагаем несколько вариантов и объясняем плюсы и минусы каждого, чтобы вы могли принять осознанное решение.`,
+  },
+  {
+    question: "Есть ли гарантии результата?",
+    answer: `В медицине нельзя дать 100% гарантию, но мы работаем только с клиниками, где соблюдаются международные протоколы и стандарты лечения.`,
+  },
+  {
+    question: "А вдруг мне навяжут ненужные процедуры?",
+    answer: `Мы не продаём услуги клиник. Наша задача — подобрать оптимальное решение по медицинским показаниям. 
+Вы получаете план лечения заранее и принимаете решение самостоятельно.`,
+  },
+  {
+    question:
+      "Как понять, что клиника действительно хорошая, а не «рекламная»?",
+    answer: `Мы работаем только с клиниками, которые:
+• имеют официальные лицензии
+• проходят международные аккредитации
+• принимают иностранных и региональных пациентов много лет
+• имеют подтверждённую врачебную экспертизу`,
+  },
+  {
+    question: "А если лечение окажется дороже, чем обещали?",
+    answer: `Перед поездкой вы получаете предварительный расчёт. Возможные дополнительные расходы обсуждаются заранее. 
+Без вашего согласия никакие дополнительные процедуры не проводятся.`,
+  },
+  {
+    question: "Что если врач в Турции скажет совсем другое, чем мой врач дома?",
+    answer: `Такое бывает. Именно поэтому мы организуем предварительное медицинское заключение ещё до поездки, 
+чтобы вы понимали возможные варианты лечения и могли сравнить подходы.`,
+  },
+  {
+    question: "А если мне не подойдёт лечение или я передумаю?",
+    answer: `Вы не обязаны ехать, пока не примете решение. 
+Мы сопровождаем вас и помогаем скорректировать план, если меняются обстоятельства.`,
+  },
+  {
+    question: "Кто будет нести ответственность за лечение?",
+    answer: `Медицинскую ответственность несёт клиника и лечащий врач. 
+Мы, в свою очередь, отвечаем за организацию, коммуникацию и сопровождение пациента.`,
+  },
+  {
+    question: "А если возникнут осложнения?",
+    answer: `Клиники, с которыми мы работаем, действуют по международным протоколам. 
+В случае осложнений пациент получает медицинскую помощь в рамках стандартов клиники и рекомендаций врача.`,
+  },
+  {
+    question: "Что делать, если я плохо себя чувствую после возвращения?",
+    answer: `Мы остаёмся с вами на связи после лечения, помогаем организовать онлайн-консультации и разъяснить рекомендации врачей.`,
+  },
+  {
+    question: "Я боюсь ехать один / одна",
+    answer: `Мы помогаем организовать поездку с сопровождающим, а также обеспечиваем поддержку координатора и переводчика на месте.`,
+  },
+  {
+    question: "А если я не знаю языка и не смогу объяснить свои жалобы?",
+    answer: `Во время лечения вас сопровождает русскоговорящий координатор или медицинский переводчик.`,
+  },
+  {
+    question: "Почему мне стоит обратиться именно к вам?",
+    answer: `Мы не клиника и не продаём конкретную услугу. Мы — ваш представитель и помощник, который:
+• защищает ваши интересы
+• помогает разобраться в медицинских рекомендациях
+• сопровождает вас до и после лечения`,
+  },
+  {
+    question: "Я боюсь, что это слишком сложно для меня",
+    answer: `Наша задача — снять с вас организационные и эмоциональные сложности. 
+Мы сопровождаем вас шаг за шагом и остаёмся на связи до полного завершения лечения или оздоровления.`,
+  },
+];
+
+const size = Math.ceil(faq.length / 3);
+
+const col1 = faq.slice(0, size);
+const col2 = faq.slice(size, size * 2);
+const col3 = faq.slice(size * 2);
 </script>
 
 <template>
-    <section
-      class="relative bg-[#d8ebf6] my-32 py-2"
-      aria-labelledby="how-to-heading"
+  <section class="container mx-auto" aria-labelledby="how-to-heading">
+    <Card
+      class="bg-bg-front px-2 py-8 lg:p-8 rounded-md lg:space-y-12 space-y-8 text-center z-10"
     >
-      <div
-        class="absolute left-0 h-[54px] w-full top-[-50px]"
-        :style="{
-          backgroundImage: 'url(/top-waves.svg)',
-          backgroundRepeat: 'repeat-x',
-          backgroundSize: '150px 54px',
-        }"
-      ></div>
-      <div
-        :style="{
-          width: '100%',
-          backgroundImage: 'url(/waves.svg)',
-          backgroundSize: '150px 54px',
-        }"
-        class="flex items-start lg:items-center justify-center h-[calc(54px*17)] lg:h-[calc(54px*15)]"
-      >
-        <Card class="w-full lg:w-4xl bg-bg-front px-2 py-8 lg:p-8 rounded-md lg:space-y-12 space-y-8 text-center z-10">
-          <div>
-            <h2 id="how-to-heading" class="text-center">
-              How to use the app
-            </h2>
-          </div>
-          <div class="grid lg:grid-cols-2 gap-4">
-            <Accordion
-              type="single"
-              collapsible
-              defaultValue="item-1"
-              class="[&_button]:text-xl [&_p]:text-xl [&_p]:text-start space-y-4"
-            >
-              <AccordionItem value="item-1">
-                <AccordionTrigger>Accordion Item 1</AccordionTrigger>
-                <AccordionContent class="flex flex-col gap-4 text-balance px-2">
-                  <p>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea,
-                    quidem. Laborum aut facilis optio enim.
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-2">
-                <AccordionTrigger>Accordion Item 1</AccordionTrigger>
-                <AccordionContent class="flex flex-col gap-4 text-balance">
-                  <p>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea,
-                    quidem. Laborum aut facilis optio enim.
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-3">
-                <AccordionTrigger>Accordion Item 1</AccordionTrigger>
-                <AccordionContent class="flex flex-col gap-4 text-balance">
-                  <p>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea,
-                    quidem. Laborum aut facilis optio enim.
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-            <Accordion
-              type="single"
-              collapsible
-              class="[&_button]:text-xl [&_p]:text-xl [&_p]:text-start space-y-4"
-            >
-              <AccordionItem value="item-1">
-                <AccordionTrigger>Accordion Item 1</AccordionTrigger>
-                <AccordionContent class="flex flex-col gap-4 text-balance">
-                  <p>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea,
-                    quidem. Laborum aut facilis optio enim.
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-2">
-                <AccordionTrigger>Accordion Item 1</AccordionTrigger>
-                <AccordionContent class="flex flex-col gap-4 text-balance">
-                  <p>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea,
-                    quidem. Laborum aut facilis optio enim.
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-3">
-                <AccordionTrigger>Accordion Item 1</AccordionTrigger>
-                <AccordionContent class="flex flex-col gap-4 text-balance">
-                  <p>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea,
-                    quidem. Laborum aut facilis optio enim.
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-          </div>
-          <div>
-						<ContactUsButton
-							class="page-button"
-							client:load
-						>
-							Остались вопросы? Свяжитесь с нами
-						</ContactUsButton>
-          </div>
-        </Card>
+      <div>
+        <h2 id="how-to-heading" class="text-center">Ответы на ваши вопросы</h2>
       </div>
-      <div
-        class="absolute left-0 h-[54px] w-full bottom-[-50px]"
-        :style="{
-          backgroundImage: 'url(/bottom-waves.svg)',
-          backgroundRepeat: 'repeat-x',
-          backgroundSize: '150px 54px',
-        }"
-      ></div>
-    </section>
+      <div class="grid lg:grid-cols-3 gap-4">
+        <Accordion
+          type="single"
+          collapsible
+          defaultValue="col1-item-0"
+          class="[&_button]:text-xl [&_p]:text-xl [&_p]:text-start space-y-4"
+        >
+          <AccordionItem
+            v-for="(item, index) in col1"
+            :value="`col1-item-${index}`"
+          >
+            <AccordionTrigger class="font-base">{{ item.question }}</AccordionTrigger>
+            <AccordionContent class="flex flex-col gap-4 text-balance px-2">
+              <p class="whitespace-pre-line">
+                {{ item.answer }}
+              </p>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+        <Accordion
+          type="single"
+          collapsible
+          class="[&_button]:text-xl [&_p]:text-xl [&_p]:text-start space-y-4"
+        >
+          <AccordionItem
+            v-for="(item, index) in col2"
+            :value="`col2-item-${index}`"
+          >
+            <AccordionTrigger>{{ item.question }}</AccordionTrigger>
+            <AccordionContent class="flex flex-col gap-4 text-balance px-2">
+              <p>
+                {{ item.answer }}
+              </p>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+        <Accordion
+          type="single"
+          collapsible
+          class="[&_button]:text-xl [&_p]:text-xl [&_p]:text-start space-y-4"
+        >
+          <AccordionItem
+            v-for="(item, index) in col3"
+            :value="`col3-item-${index}`"
+          >
+            <AccordionTrigger>{{ item.question }}</AccordionTrigger>
+            <AccordionContent class="flex flex-col gap-4 text-balance px-2">
+              <p>
+                {{ item.answer }}
+              </p>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
+      <div>
+        <ContactUsButton class="page-button" client:load>
+          Остались вопросы? Свяжитесь с нами
+        </ContactUsButton>
+      </div>
+    </Card>
+  </section>
 </template>

@@ -1,0 +1,118 @@
+---
+import {
+	Search,
+	Split,
+	ChartColumnDecreasing,
+	Lock,
+	Handshake,
+	Quote,
+} from "lucide-vue-next";
+import { Card, CardContent } from "@/components/ui/card";
+---
+
+<section aria-label="hero-section" class="space-y-24 container mx-auto">
+	<div class="text-center space-y-8">
+		<h1 id="hero-section" class="text-7xl font-bold text-text-dark">
+			Независимый консультант по<br />
+			<span class="text-primary">медицинским решениям</span>
+		</h1>
+		<p>
+			Персональное сопровождение при выборе и организации лечения в России и
+			Турции.
+		</p>
+	</div>
+
+	<div class="flex flex-row gap-12">
+		<div class="w-2/3">
+			<h2 class="text-3xl mb-8">С какими запросами к нам обращаются?</h2>
+			<div class="space-y-4">
+				<Card class="p-4 flex flex-row items-start gap-4">
+					<Search class="text-muted-foreground/70 mt-1" />
+					<div>
+						<h3 class="text-2xl mb-2">Сложный выбор</h3>
+						<p class="text-lg">
+							Сложно самостоятельно выбрать клинику или врача из множества
+							вариантов и рекламы.
+						</p>
+					</div>
+				</Card>
+				<Card class="p-4 flex flex-row items-start gap-4">
+					<Split class="text-muted-foreground/70 mt-1" />
+					<div>
+						<h3 class="text-2xl mb-2">Противоречия</h3>
+						<p class="text-lg">
+							Есть противоречивые рекомендации от разных специалистов и нужен
+							"второй взгляд".
+						</p>
+					</div>
+				</Card>
+				<Card class="p-4 flex flex-row items-start gap-4">
+					<ChartColumnDecreasing class="text-muted-foreground/70 mt-1" />
+					<div>
+						<h3 class="text-2xl mb-2">Риски и прогнозы</h3>
+						<p class="text-lg">
+							Важно четко понимать реальные риски, прогнозы и возможные
+							альтернативы лечения.
+						</p>
+					</div>
+				</Card>
+				<Card class="p-4 flex flex-row items-start gap-4">
+					<Lock class="text-muted-foreground/70 mt-1" />
+					<div>
+						<h3 class="text-2xl mb-2">Конфиденциальность</h3>
+						<p class="text-lg">
+							Требуется полная конфиденциальность и анонимность в процессе
+							лечения.
+						</p>
+					</div>
+				</Card>
+				<Card class="p-4 flex flex-row items-start gap-4">
+					<Handshake class="text-muted-foreground/70 mt-1" />
+					<div>
+						<h3 class="text-2xl mb-2">Делегирование</h3>
+						<p class="text-lg">
+							Хочется делегировать организационные вопросы профессионалу и
+							сосредоточиться на здоровье.
+						</p>
+					</div>
+				</Card>
+			</div>
+		</div>
+		<div class="w-1/3">
+			<!-- <h2 class="text-3xl mb-8">Ваш медицинский агент</h2> -->
+			<Card class="pt-0 rounded-xl overflow-hidden">
+				<div
+					class="size-full min-h-[30rem] flex flex-col justify-end-safe relative"
+				>
+					<div class="w-full h-full absolute">
+						<img
+							src="/agent.jpg"
+							alt="agent"
+							class="w-full h-full object-cover object-[center_20%] -z-10"
+						/>
+						<div
+							class="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-black/80"
+						>
+						</div>
+					</div>
+					<div class="z-10 p-4">
+						<h3 class="text-text-light text-2xl">
+							Таможникова Наталия Александровна
+						</h3>
+						<p class="text-text-light/70 text-xl">
+							Независимый медицинский консультант
+						</p>
+					</div>
+				</div>
+				<CardContent class="flex flex-row gap-6">
+					<Quote class="text-transparent h-fit w-32 fill-primary/50" />
+					<em class="text-muted-foreground text-lg"
+						>Я лично контролирую каждый этап вашего лечения и всегда нахожусь на
+						связи, чтобы вы чувстсовали себя в безопасности и получили лучший
+						результат.</em
+					>
+				</CardContent>
+			</Card>
+		</div>
+	</div>
+</section>

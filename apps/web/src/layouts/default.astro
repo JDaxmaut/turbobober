@@ -25,15 +25,15 @@ import Footer from "../components/footer.astro";
 		<meta name="generator" content={Astro.generator} />
 		<title>Astro</title>
 	</head>
-	<body class="antialiased h-screen overflow-hidden">
+	<body class="antialiased">
 		<DialogProvider client:load>
-			<ScrollArea client:load class="h-full">
+			<!-- <ScrollArea client:load class="h-full"> -->
 				<Header />
-				<main>
+				<main class="max-w-screen overflow-x-hidden">
 					<slot />
 				</main>
 				<Footer />
-			</ScrollArea>
+			<!-- </ScrollArea> -->
 		</DialogProvider>
 	</body>
 </html>

@@ -25,6 +25,10 @@ export default defineConfig({
     ],
   },
   vite: {
+    server: {
+			host: true,
+      allowedHosts: ['roughy-gorgeous-flea.ngrok-free.app'],
+    },
     plugins: [
       tailwindcss(),
       paraglideVitePlugin({

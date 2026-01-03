@@ -4,45 +4,21 @@ import Logo from "./logo.astro";
 import { Mail, MapPin, Phone } from "lucide-vue-next";
 ---
 
-<footer
-	class="bg-primary/10 py-16 w-screen px-2 lg:px-0"
->
+<footer class="bg-primary/10 py-16 px-2 lg:px-0">
 	<div class="container mx-auto flex flex-col-reverse lg:flex-row pb-8">
-		<section class="grid lg:grid-cols-3 gap-4 grow m-0">
-			<div class="w-fit">
-				<h3 class="text-xl mb-8">Catalog</h3>
-				<nav>
-					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
-						<li>
-							<a class="link" href="/catalog/browse/regions"> regions </a>
-						</li>
-						<li>
-							<a class="link" href="/catalog/browse/types"> regions </a>
-						</li>
-						<li>
-							<a class="link" href="/catalog/browse/goals"> regions </a>
-						</li>
-						<li>
-							<a class="link" href="/catalog/browse/directions"> regions </a>
-						</li>
-					</ul>
-				</nav>
-			</div>
+		<section class="flex flex-col lg:flex-row gap-4 grow m-0 *:flex-1">
 			<div class="w-fit">
 				<h3 class="text-xl mb-8">Company</h3>
 				<nav>
 					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
 						<li>
-							<a class="link" href="#"> regios </a>
+							<a class="link" href="#">About us</a>
 						</li>
 						<li>
-							<a class="link" href="#"> regios </a>
+							<a class="link" href="#">Directions</a>
 						</li>
 						<li>
-							<a class="link" href="#"> Partners </a>
-						</li>
-						<li>
-							<a class="link" href="#"> Blog </a>
+							<a class="link" href="#">Contacts</a>
 						</li>
 					</ul>
 				</nav>
@@ -98,8 +74,8 @@ import { Mail, MapPin, Phone } from "lucide-vue-next";
 		<div
 			class="container mx-auto flex flex-col lg:flex-row justify-between items-center"
 		>
-			<p class="text-text-muted text-base">rights</p>
-			<LocaleSwitcher />
+			<p class="text-text-muted text-base">Все права защищены</p>
+			<LocaleSwitcher client:load />
 		</div>
 	</div>
 </footer>
