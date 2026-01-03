@@ -18,20 +18,30 @@ import { localizeHref } from "@/paraglide/runtime";
       <NavigationMenuItem>
         <NavigationMenuLink as-child class="text-xl [&>_svg]:size-5">
           <a
-            :href="localizeHref('/about')"
+            :href="localizeHref('/#format')"
             :class="cn(navigationMenuTriggerStyle())"
           >
-            О нас
+            Формат работы
           </a>
         </NavigationMenuLink>
       </NavigationMenuItem>
       <NavigationMenuItem>
         <NavigationMenuLink as-child class="text-xl [&>_svg]:size-5">
           <a
-            :href="localizeHref('/about')"
+            :href="localizeHref('/#directions')"
             :class="cn(navigationMenuTriggerStyle())"
           >
 						Наши направления
+          </a>
+        </NavigationMenuLink>
+      </NavigationMenuItem>
+      <NavigationMenuItem>
+        <NavigationMenuLink as-child class="text-xl [&>_svg]:size-5">
+          <a
+            :href="localizeHref('/#pricing')"
+            :class="cn(navigationMenuTriggerStyle())"
+          >
+						Прайс
           </a>
         </NavigationMenuLink>
       </NavigationMenuItem>
@@ -42,16 +52,6 @@ import { localizeHref } from "@/paraglide/runtime";
             :class="cn(navigationMenuTriggerStyle())"
           >
             Контакты
-          </a>
-        </NavigationMenuLink>
-      </NavigationMenuItem>
-      <NavigationMenuItem>
-        <NavigationMenuLink as-child class="text-xl [&>_svg]:size-5">
-          <a
-            :href="localizeHref('/contacts')"
-            :class="cn(navigationMenuTriggerStyle())"
-          >
-            Отзывы
           </a>
         </NavigationMenuLink>
       </NavigationMenuItem>

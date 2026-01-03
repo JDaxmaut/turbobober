@@ -148,7 +148,7 @@
     @apply bg-bg text-foreground;
   }
   section {
-    @apply lg:my-42 my-16 px-2 lg:px-0;
+    @apply lg:my-42 my-16 px-2 lg:px-0 scroll-mt-25;
   }
   .link {
     @apply text-xl border-none hover:underline underline-offset-2 text-action-color font-semibold hover:text-action-color/80 transition-all ring-0 p-0.5 rounded-md cursor-pointer focus;
