@@ -19,6 +19,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
+  csrf: ['http://localhost:4321'],
+  cors: ['http://localhost:4321'],
   collections: [Users, Media, FeedbackRequest],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

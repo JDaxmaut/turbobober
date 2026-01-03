@@ -11,6 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { m } from "@/paraglide/messages";
 </script>
 
 <template>
@@ -18,10 +19,9 @@ import {
   <Dialog v-model:open="dialogStore.isOpen.value">
     <DialogContent>
       <DialogHeader>
-        <DialogTitle>Оставьте заявку</DialogTitle>
+        <DialogTitle>{{ m.feedback_dialog_title() }}</DialogTitle>
         <DialogDescription>
-          Вы можете оставить заявку на проведение собеседования или подать ваш
-          отзыв.
+          {{ m.feedback_dialog_description() }}
         </DialogDescription>
       </DialogHeader>
       <FeedbackRequestForm />

@@ -11,31 +11,67 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { m } from "@/paraglide/messages";
 import { ref } from "vue";
+import { PayloadSDK } from "@payloadcms/sdk";
+import type { Config } from "@repo/cms";
 
 const errorMessage = ref<string>();
 const successMessage = ref<string>();
 
 const formSchema = z.object({
-  name: z.string().min(1),
-  email: z.email(),
-  telephone: z.string().refine(
-    (value) => {
-      const phoneRegex =
-        /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im;
+  name: z.string().min(1, { message: m.feedback_form_name_required() }),
+  email: z.email({ message: m.feedback_form_email_invalid() }),
+  telephone: z
+    .string()
+    .min(1, { message: m.feedback_form_phone_required() })
+    .refine(
+      (value) => {
+        const phoneRegex =
+          /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im;
 
-      const validationResult = phoneRegex.test(value);
-      if (!validationResult) return false;
-      return true;
-    },
-    {
-      message: "Invalid telephone number",
-    },
-  ),
-  message: z.string(),
+        if (!value.trim()) {
+          return true;
+        }
+
+        const validationResult = phoneRegex.test(value);
+        if (!validationResult) return false;
+        return true;
+      },
+      {
+        message: m.feedback_form_phone_invalid(),
+      },
+    ),
+  message: z
+    .string({ message: m.feedback_form_message_required() })
+    .max(1000, { message: m.feedback_form_message_max() }),
 });
 
 export type FormData = z.infer<typeof formSchema>;
+
+const sdk = new PayloadSDK<Config>({
+  baseURL: "http://localhost:3002/api",
+});
+
+async function createFeedbackRequest(data: FormData): Promise<boolean> {
+  try {
+    await sdk.create({
+      collection: "feedback-request",
+      data: {
+        Name: data.name,
+        Email: data.email,
+        Telephone: data.telephone,
+        Message: data.message,
+      },
+    });
+		successMessage.value = m.feedback_form_success();
+    return true;
+  } catch (error) {
+    console.error(error);
+		errorMessage.value = m.feedback_form_error();
+    return false;
+  }
+}
 
 const form = useForm({
   defaultValues: {
@@ -46,23 +82,22 @@ const form = useForm({
   },
   validators: {
     onSubmit: formSchema,
-		onChange: () => {
-			if (errorMessage.value) {
-				errorMessage.value = "";
-			}
-			if (successMessage.value) {
-				successMessage.value = "";
-			}
+    onChange: () => {
+      if (errorMessage.value) {
+        errorMessage.value = "";
+      }
+      if (successMessage.value) {
+        successMessage.value = "";
+      }
+    },
+  },
+  onSubmit: async ({ value }) => {
+    const result = await createFeedbackRequest(value);
+		if (result) {
+			form.reset();
 		}
   },
-  onSubmit: async (data) => {
-    console.log(data);
-    errorMessage.value = "Спасибо за отзыв!";
-		successMessage.value = "Спасибо за отзыв!";
-		form.reset();
-  },
 });
-
 
 function isInvalid(field: any) {
   return field.state.meta.isTouched && !field.state.meta.isValid;
@@ -74,7 +109,9 @@ function isInvalid(field: any) {
     <FieldGroup>
       <form.Field name="name" #default="{ field }">
         <Field :data-invalid="isInvalid(field)">
-          <FieldLabel :for="field.name">Имя</FieldLabel>
+          <FieldLabel :for="field.name">
+            {{ m.feedback_form_name_label() }}
+          </FieldLabel>
           <Input
             :id="field.name"
             :name="field.name"
@@ -82,7 +119,7 @@ function isInvalid(field: any) {
             @blur="field.handleBlur"
             @input="field.handleChange($event.target.value)"
             :aria-invalid="isInvalid(field)"
-            placeholder="Имя"
+            :placeholder="m.feedback_form_name_placeholder()"
             autocomplete="off"
           />
           <FieldError
@@ -93,7 +130,9 @@ function isInvalid(field: any) {
       </form.Field>
       <form.Field name="email" #default="{ field }">
         <Field :data-invalid="isInvalid(field)">
-          <FieldLabel :for="field.name">Электронная почта</FieldLabel>
+          <FieldLabel :for="field.name">
+            {{ m.feedback_form_email_label() }}
+          </FieldLabel>
           <Input
             :id="field.name"
             :name="field.name"
@@ -101,7 +140,7 @@ function isInvalid(field: any) {
             @blur="field.handleBlur"
             @input="field.handleChange($event.target.value)"
             :aria-invalid="isInvalid(field)"
-            placeholder="test@example.com"
+            :placeholder="m.feedback_form_email_placeholder()"
             type="email"
             autocomplete="off"
           />
@@ -113,7 +152,9 @@ function isInvalid(field: any) {
       </form.Field>
       <form.Field name="telephone" #default="{ field }">
         <Field :data-invalid="isInvalid(field)">
-          <FieldLabel :for="field.name">Номер телефона</FieldLabel>
+          <FieldLabel :for="field.name">
+            {{ m.feedback_form_phone_label() }}
+          </FieldLabel>
           <Input
             :id="field.name"
             :name="field.name"
@@ -121,7 +162,7 @@ function isInvalid(field: any) {
             @blur="field.handleBlur"
             @input="field.handleChange($event.target.value)"
             :aria-invalid="isInvalid(field)"
-            placeholder="+7 (495) 123-45-67"
+            :placeholder="m.feedback_form_phone_placeholder()"
             autocomplete="off"
           />
           <FieldError
@@ -132,7 +173,9 @@ function isInvalid(field: any) {
       </form.Field>
       <form.Field name="message" #default="{ field }">
         <Field :data-invalid="isInvalid(field)">
-          <FieldLabel :for="field.name">Сообщение</FieldLabel>
+          <FieldLabel :for="field.name">
+            {{ m.feedback_form_message_label() }}
+          </FieldLabel>
           <Textarea
             :id="field.name"
             :name="field.name"
@@ -140,12 +183,12 @@ function isInvalid(field: any) {
             @blur="field.handleBlur"
             @input="field.handleChange($event.target.value)"
             :aria-invalid="isInvalid(field)"
-            placeholder="Ваше сообщение"
+            :placeholder="m.feedback_form_message_placeholder()"
             class="min-h-[120px]"
           />
-					<FieldDescription>
-						Вы можете указать в каких мессенджерах вы хотите связаться.
-					</FieldDescription>
+          <FieldDescription>
+            {{ m.feedback_form_message_help() }}
+          </FieldDescription>
           <FieldError
             v-if="isInvalid(field)"
             :errors="field.state.meta.errors"
@@ -155,14 +198,16 @@ function isInvalid(field: any) {
       <form.Subscribe>
         <template v-slot="{ canSubmit }">
           <Field>
-            <Button type="submit" :disabled="!canSubmit">Отправить</Button>
+            <Button type="submit" :disabled="!canSubmit">
+              {{ m.feedback_form_submit() }}
+            </Button>
             <FieldError v-if="errorMessage">{{ errorMessage }}</FieldError>
           </Field>
         </template>
       </form.Subscribe>
-			<Field>
-				<em v-if="successMessage">{{ successMessage }}</em>
-			</Field>
+      <Field>
+        <em v-if="successMessage">{{ successMessage }}</em>
+      </Field>
     </FieldGroup>
   </form>
 </template>
