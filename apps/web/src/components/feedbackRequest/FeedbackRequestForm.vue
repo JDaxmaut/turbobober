@@ -64,11 +64,11 @@ async function createFeedbackRequest(data: FormData): Promise<boolean> {
         Message: data.message,
       },
     });
-		successMessage.value = m.feedback_form_success();
+    successMessage.value = m.feedback_form_success();
     return true;
   } catch (error) {
     console.error(error);
-		errorMessage.value = m.feedback_form_error();
+    errorMessage.value = m.feedback_form_error();
     return false;
   }
 }
@@ -93,9 +93,9 @@ const form = useForm({
   },
   onSubmit: async ({ value }) => {
     const result = await createFeedbackRequest(value);
-		if (result) {
-			form.reset();
-		}
+    if (result) {
+      form.reset();
+    }
   },
 });
 

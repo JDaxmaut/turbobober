@@ -4,8 +4,11 @@ import { Phone } from "lucide-vue-next";
 import ContactUsButton from "./contact-us-button.vue";
 import Logo from "./logo.astro";
 import HeaderNavMenu from "./header-nav-menu.vue";
+import MobileHeaderMenu from "./mobile-header-menu.vue";
 import { m } from "@/paraglide/messages";
 ---
+
+<MobileHeaderMenu client:load />
 
 <header
 	class="hidden lg:block px-32 border-b border-primary/20 bg-bg-front sticky z-50 top-0 backdrop-blur-2xl w-full"

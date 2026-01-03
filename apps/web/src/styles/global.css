@@ -136,7 +136,7 @@
     @apply lg:text-2xl p-8 px-16 w-full lg:w-fit text-xl;
   }
 
-	.page-button {@apply text-xl lg:px-8 px-4 py-6 w-full lg:w-fit;}
+	.page-button {@apply text-lg lg:text-xl lg:px-8 px-4 py-6 w-full lg:w-fit;}
 }
 
 @layer base {

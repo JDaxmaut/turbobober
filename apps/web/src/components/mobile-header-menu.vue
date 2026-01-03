@@ -1,0 +1,98 @@
+<script setup lang="ts">
+import { Menu, Phone } from "lucide-vue-next";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import ContactUsButton from "@/components/contact-us-button.vue";
+import LocaleSwitcher from "@/components/locale-switcher.vue";
+import { localizeHref } from "@/paraglide/runtime";
+import { m } from "@/paraglide/messages";
+import { ref } from "vue";
+
+const isOpen = ref(false);
+
+const closeSheet = () => {
+  isOpen.value = false;
+};
+</script>
+
+<template>
+  <div class="lg:hidden">
+    <Sheet v-model:open="isOpen">
+      <SheetTrigger as-child>
+        <Button
+          variant="ghost"
+          size="icon"
+          class="fixed right-4 top-4 z-50 bg-transparent hover:bg-transparent"
+        >
+          <Menu class="size-5" />
+          <span class="sr-only">{{ m.mobile_menu_open_label() }}</span>
+        </Button>
+      </SheetTrigger>
+      <SheetContent side="right" class="pt-12">
+        <SheetHeader>
+          <SheetTitle class="sr-only">
+            {{ m.mobile_menu_title() }}
+          </SheetTitle>
+          <SheetDescription class="sr-only">
+            {{ m.mobile_menu_description() }}
+          </SheetDescription>
+          <a
+            :href="localizeHref('/')"
+            class="inline-flex w-40"
+            :aria-label="m.logo_alt()"
+            @click="closeSheet"
+          >
+            <img class="object-contain" src="/logo.png" :alt="m.logo_alt()" />
+          </a>
+        </SheetHeader>
+        <nav class="flex flex-col gap-4 px-2 text-lg">
+          <a
+            :href="localizeHref('/#format')"
+            class="font-medium"
+            @click="closeSheet"
+          >
+            {{ m.nav_format() }}
+          </a>
+          <a
+            :href="localizeHref('/#directions')"
+            class="font-medium"
+            @click="closeSheet"
+          >
+            {{ m.nav_directions() }}
+          </a>
+          <a
+            :href="localizeHref('/#pricing')"
+            class="font-medium"
+            @click="closeSheet"
+          >
+            {{ m.nav_pricing() }}
+          </a>
+          <a
+            :href="localizeHref('/contacts')"
+            class="font-medium"
+            @click="closeSheet"
+          >
+            {{ m.nav_contacts() }}
+          </a>
+        </nav>
+        <div class="mt-6 flex flex-col gap-3 px-2">
+          <ContactUsButton
+            class="w-full justify-center"
+            @click="closeSheet"
+          >
+            <Phone class="stroke-text-light mr-1" />
+            {{ m.contact_button() }}
+          </ContactUsButton>
+          <LocaleSwitcher className="w-full" />
+        </div>
+      </SheetContent>
+    </Sheet>
+  </div>
+</template>

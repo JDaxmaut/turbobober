@@ -11,10 +11,14 @@ import {
 import { cn } from "@/lib/utils";
 import { localizeHref } from "@/paraglide/runtime";
 import { m } from "@/paraglide/messages";
+
+const props = defineProps<{
+  class?: string;
+}>();
 </script>
 
 <template>
-  <NavigationMenu>
+  <NavigationMenu :class="cn(props.class)">
     <NavigationMenuList class="gap-4">
       <NavigationMenuItem>
         <NavigationMenuLink as-child class="text-xl [&>_svg]:size-5">

@@ -26,8 +26,12 @@ export default defineConfig({
   },
   vite: {
     server: {
-			host: true,
-      allowedHosts: ['roughy-gorgeous-flea.ngrok-free.app', 'jvse89-188-233-81-95.ru.tuna.am'],
+      host: true,
+      allowedHosts: [
+        "roughy-gorgeous-flea.ngrok-free.app",
+        "jvse89-188-233-81-95.ru.tuna.am",
+        "jzwaf6-188-233-81-95.ru.tuna.am",
+      ],
     },
     plugins: [
       tailwindcss(),

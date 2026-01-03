@@ -102,7 +102,7 @@ const col3 = faq.slice(size * 2);
         </Accordion>
       </div>
       <div>
-        <ContactUsButton class="page-button" client:load>
+        <ContactUsButton class="page-button !text-lg" client:load>
           {{ m.faq_cta() }}
         </ContactUsButton>
       </div>
