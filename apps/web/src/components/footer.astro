@@ -2,6 +2,7 @@
 import LocaleSwitcher from "./locale-switcher.vue";
 import Logo from "./logo.astro";
 import { Mail, MapPin, Phone } from "lucide-vue-next";
+import { localizeHref } from "@/paraglide/runtime";
 ---
 
 <footer class="bg-primary/10 py-16 px-2 lg:px-0">
@@ -12,13 +13,22 @@ import { Mail, MapPin, Phone } from "lucide-vue-next";
 				<nav>
 					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
 						<li>
-							<a class="link" href="#">About us</a>
+							<a class="link" href={localizeHref("/#format")}>
+								Формат работы
+							</a>
 						</li>
 						<li>
-							<a class="link" href="#">Directions</a>
+							<a class="link" href={localizeHref("/#directions")}>
+								Наши направления
+							</a>
 						</li>
 						<li>
-							<a class="link" href="#">Contacts</a>
+							<a class="link" href={localizeHref("/#pricing")}>Прайс</a>
+						</li>
+						<li>
+							<a class="link" href={localizeHref("/contacts")}>
+								Контакты
+							</a>
 						</li>
 					</ul>
 				</nav>
