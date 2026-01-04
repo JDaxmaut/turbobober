@@ -2,6 +2,7 @@
 import { onMounted, ref } from "vue";
 import { Button } from "@/components/ui/button";
 import { m } from "@/paraglide/messages";
+import { localizeHref } from "@/paraglide/runtime";
 
 const cookieName = "cookie_consent";
 const isVisible = ref(false);
@@ -65,7 +66,19 @@ onMounted(() => {
         class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
       >
         <div class="text-lg text-foreground">
-          {{ m.cookie_banner_text() }}
+          Используя сайт, вы предоставляете
+          <a
+            class="inline-link text-primary"
+            :href="localizeHref('/user-agreement')"
+          >
+            согласие
+          </a>
+          на обработку ваших
+          <a class="inline-link text-primary" :href="localizeHref('/politics')">
+            персональных данных
+          </a>
+          с помощью веб сервисов аналитики, а также на использование файлов
+          cookie.
         </div>
         <div class="flex md:justify-end">
           <Button type="button" size="lg" @click="acceptCookies">

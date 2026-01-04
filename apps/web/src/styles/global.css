@@ -156,4 +156,7 @@
   .link {
     @apply text-xl border-none hover:underline underline-offset-2 text-action-color font-semibold hover:text-action-color/80 transition-all ring-0 p-0.5 rounded-md cursor-pointer focus;
   }
+  .inline-link {
+    @apply border-none hover:underline underline-offset-2 transition-all ring-0 p-0.5 rounded-md cursor-pointer focus;
+  }
 }

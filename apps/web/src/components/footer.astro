@@ -17,22 +17,22 @@ const contactData = getContactData();
 				<nav>
 					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
 						<li>
-							<a class="link" href={localizeHref("/#format")}>
+							<a class="inline-link" href={localizeHref("/#format")}>
 								{m.nav_format()}
 							</a>
 						</li>
 						<li>
-							<a class="link" href={localizeHref("/#directions")}>
+							<a class="inline-link" href={localizeHref("/#directions")}>
 								{m.nav_directions()}
 							</a>
 						</li>
 						<li>
-							<a class="link" href={localizeHref("/#pricing")}>
+							<a class="inline-link" href={localizeHref("/#pricing")}>
 								{m.nav_pricing()}
 							</a>
 						</li>
 						<li>
-							<a class="link" href={localizeHref("/contacts")}>
+							<a class="inline-link" href={localizeHref("/contacts")}>
 								{m.nav_contacts()}
 							</a>
 						</li>
@@ -44,13 +44,13 @@ const contactData = getContactData();
 				<nav>
 					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
 						<li>
-							<a class="link" href="#">{m.footer_policy_link()}</a>
+							<a class="inline-link" href="#">{m.footer_policy_link()}</a>
 						</li>
 						<li>
-							<a class="link" href="#">{m.footer_terms_link()}</a>
+							<a class="inline-link" href="#">{m.footer_terms_link()}</a>
 						</li>
 						<li>
-							<a class="link" href="#">{m.footer_user_agreement_link()}</a>
+							<a class="inline-link" href="#">{m.footer_user_agreement_link()}</a>
 						</li>
 					</ul>
 				</nav>
@@ -74,7 +74,7 @@ const contactData = getContactData();
 						contactData.phones.map((phone) => (
 							<li class="flex items-center gap-2">
 								<Phone class="stroke-primary" />
-								<a class="link font-normal text-text-dark" href={phone.href}>
+								<a class="inline-link font-normal text-text-dark" href={phone.href}>
 									{phone.display}
 								</a>
 							</li>
@@ -83,7 +83,7 @@ const contactData = getContactData();
 					<li class="flex items-center gap-2">
 						<Mail class="stroke-primary" />
 						<a
-							class="link font-normal text-text-dark"
+							class="inline-link font-normal text-text-dark"
 							href={contactData.emailHref}
 						>
 							{contactData.email}
