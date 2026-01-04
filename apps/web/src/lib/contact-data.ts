@@ -13,9 +13,6 @@ export type ContactData = {
 	email: string;
 	emailHref: string;
 	telegram: {
-		title: string;
-		description: string;
-		buttonText: string;
 		url: string;
 	};
 	company: {
@@ -24,20 +21,16 @@ export type ContactData = {
 		inn: string;
 		legalAddress: string;
 	};
-	companyDetails: ContactDetail[];
 };
 
 const baseData = {
 	phones: [
-		{ display: "8 (861) 944-02-44", href: "tel:8619440244" },
-		{ display: "8 (903) 411-02-44", href: "tel:9034110244" },
+		// { display: "8 (861) 944-02-44", href: "tel:8619440244" },
+		// { display: "8 (903) 411-02-44", href: "tel:9034110244" },
+		{ display: "+7 (965) 461-07-48", href: "tel:9654610748" },
 	],
 	email: "Med.velnes-tour@yandex.ru",
 	telegram: {
-		title: "Мы в Telegram",
-		description:
-			"Подпишитесь на наш канал и получайте новости о нашем туризме и программе сопровождения в России и Турции.",
-		buttonText: "Перейти в Telegram",
 		url: "https://t.me/medagentour",
 	},
 	company: {
@@ -52,11 +45,5 @@ export function getContactData(): ContactData {
 	return {
 		...baseData,
 		emailHref: `mailto:${baseData.email}`,
-		companyDetails: [
-			{ title: "Название", value: baseData.company.name },
-			{ title: "Деятельность", value: baseData.company.activity },
-			{ title: "ИНН", value: baseData.company.inn },
-			{ title: "Юр. адрес", value: baseData.company.legalAddress },
-		],
 	};
 }

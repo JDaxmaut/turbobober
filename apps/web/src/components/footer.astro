@@ -44,13 +44,17 @@ const contactData = getContactData();
 				<nav>
 					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
 						<li>
-							<a class="inline-link" href="#">{m.footer_policy_link()}</a>
+							<a class="inline-link" href={localizeHref("/politics")}>
+								{m.footer_policy_link()}
+							</a>
 						</li>
 						<li>
 							<a class="inline-link" href="#">{m.footer_terms_link()}</a>
 						</li>
 						<li>
-							<a class="inline-link" href="#">{m.footer_user_agreement_link()}</a>
+							<a class="inline-link" href={localizeHref("/user-agreement")}>
+								{m.footer_user_agreement_link()}
+							</a>
 						</li>
 					</ul>
 				</nav>
@@ -88,12 +92,6 @@ const contactData = getContactData();
 						>
 							{contactData.email}
 						</a>
-					</li>
-					<li class="flex items-center gap-2">
-						<MapPin class="stroke-primary" />
-						<span class="text-text-muted">
-							{contactData.company.legalAddress}
-						</span>
 					</li>
 				</ul>
 			</div>

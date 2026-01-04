@@ -4,29 +4,39 @@ import { Card } from "@/components/ui/card";
 import { Phone, Mail } from "lucide-vue-next";
 import TelegramButton from "@/components/TelegramButton.vue";
 import { getContactData } from "@/lib/contact-data";
+import { m } from "@/paraglide/messages";
+import { localizeHref } from "@/paraglide/runtime";
 
 const contactData = getContactData();
+const details = [
+	{ title: m.contacts_details_name(), value: contactData.company.name },
+	{ title: m.contacts_details_activity(), value: contactData.company.activity },
+	{ title: m.contacts_details_inn(), value: contactData.company.inn },
+];
 ---
 
 <DefaultLayout>
 	<section class="mx-auto container mt-8 mb-8">
 		<div>
-			<h1 class="mb-4">Контакты</h1>
+			<h1 class="mb-4">{m.contacts_title()}</h1>
 			<p>
-				Свяжитесь с нами для консультации по медицинскому туризму<br />и
-				персональному сопровождению в России и Турции.
+				{m.contacts_intro_line1()}
+				<br />
+				{m.contacts_intro_line2()}
 			</p>
 		</div>
 	</section>
 	<div class="mx-auto container flex flex-row gap-12 *:flex-1">
 		<section class="mt-8 space-y-8">
-			<h2 class="text-3xl">Способы связи</h2>
+			<h2 class="text-3xl">{m.contacts_methods_title()}</h2>
 			<Card class="p-8 flex flex-row items-center gap-8">
 				<div class="p-2 bg-primary/10 rounded-md">
 					<Phone class="text-primary size-8" />
 				</div>
 				<div class="w-full">
-					<h3 class="text-xl font-semibold mb-2">Телефоны</h3>
+					<h3 class="text-xl font-semibold mb-2">
+						{m.contacts_phones_title()}
+					</h3>
 					<div class="w-full flex flex-row gap-8 text-lg text-muted-foreground">
 						{
 							contactData.phones.map((phone) => (
@@ -43,7 +53,9 @@ const contactData = getContactData();
 					<Mail class="text-primary size-8" />
 				</div>
 				<div class="w-full">
-					<h3 class="text-xl font-semibold mb-2">Электронная почта</h3>
+					<h3 class="text-xl font-semibold mb-2">
+						{m.contacts_email_title()}
+					</h3>
 					<div class="w-full flex flex-row gap-8 text-lg text-muted-foreground">
 						<a class="inline-link text-primary" href={contactData.emailHref}>
 							{contactData.email}
@@ -55,32 +67,64 @@ const contactData = getContactData();
 				<div class="w-full flex flex-row items-center gap-8">
 					<img
 						src="/telegram_logo.svg"
-						alt="Telegram logo"
+						alt={m.contacts_telegram_logo_alt()}
 						class="w-12 h-12 object-cover"
 					/>
-					<h3 class="text-xl font-semibold">{contactData.telegram.title}</h3>
+					<h3 class="text-xl font-semibold">
+						{m.contacts_telegram_title()}
+					</h3>
 				</div>
 				<p class="text-lg mb-4">
-					{contactData.telegram.description}
+					{m.contacts_telegram_description()}
 				</p>
 				<TelegramButton
 					href={contactData.telegram.url}
-					label={contactData.telegram.buttonText}
+					label={m.contacts_telegram_button()}
 				/>
 			</Card>
 		</section>
 		<section class="mt-8 space-y-8">
-			<h2 class="text-3xl">Реквизиты компании</h2>
+			<h2 class="text-3xl">{m.contacts_company_details_title()}</h2>
 			<Card class="p-8 flex flex-col gap-4">
 				<ul class="divide-y divide-border text-lg font-semibold">
 					{
-						contactData.companyDetails.map((detail) => (
-							<li class="flex flex-row items-start py-8">
+						details.map((detail) => (
+							<li class="flex flex-row items-start py-6">
 								<span class="text-muted-foreground w-1/3">{detail.title}</span>
 								<span class="w-2/3">{detail.value}</span>
 							</li>
 						))
 					}
+				</ul>
+			</Card>
+			<Card class="p-8 flex flex-col gap-4">
+				<h3 class="text-2xl font-semibold">{m.contacts_documents_title()}</h3>
+				<ul class="space-y-3 text-lg text-muted-foreground">
+					<li>
+						<a
+							class="inline-link text-primary"
+							href={localizeHref("/politics")}
+						>
+							{m.footer_policy_link()}
+						</a>
+					</li>
+					<li>
+						<a
+							class="inline-link text-primary"
+							href={localizeHref("/user-agreement")}
+						>
+							{m.footer_user_agreement_link()}
+						</a>
+					</li>
+					<li>
+						<a
+							class="inline-link text-primary"
+							href="/договор.docx"
+							download
+						>
+							{m.contacts_documents_contract()}
+						</a>
+					</li>
 				</ul>
 			</Card>
 		</section>

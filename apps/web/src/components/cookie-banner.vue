@@ -66,19 +66,18 @@ onMounted(() => {
         class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
       >
         <div class="text-lg text-foreground">
-          Используя сайт, вы предоставляете
+          {{ m.cookie_banner_intro() }}
           <a
             class="inline-link text-primary"
             :href="localizeHref('/user-agreement')"
           >
-            согласие
+            {{ m.cookie_banner_consent_link() }}
           </a>
-          на обработку ваших
+          {{ m.cookie_banner_processing_text() }}
           <a class="inline-link text-primary" :href="localizeHref('/politics')">
-            персональных данных
+            {{ m.cookie_banner_personal_data_link() }}
           </a>
-          с помощью веб сервисов аналитики, а также на использование файлов
-          cookie.
+          {{ m.cookie_banner_suffix() }}
         </div>
         <div class="flex md:justify-end">
           <Button type="button" size="lg" @click="acceptCookies">
