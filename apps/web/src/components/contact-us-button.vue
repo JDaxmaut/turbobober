@@ -9,7 +9,12 @@ const props = defineProps<{
 </script>
 
 <template>
-  <Button @click="dialogStore.open" :class="cn('wrap-break-word', props.class)">
+  <Button
+    @click="dialogStore.open"
+    :class="cn('wrap-break-word', props.class)"
+    aria-haspopup="dialog"
+    aria-controls="feedback-dialog"
+  >
     <slot />
   </Button>
 </template>

@@ -13,8 +13,10 @@ const contactData = getContactData();
 	<div class="container mx-auto flex flex-col-reverse lg:flex-row pb-8">
 		<section class="flex flex-col lg:flex-row gap-4 grow m-0 *:flex-1">
 			<div class="w-fit">
-				<h3 class="text-xl mb-8">{m.footer_company_title()}</h3>
-				<nav>
+				<h3 id="footer-company-title" class="text-xl mb-8">
+					{m.footer_company_title()}
+				</h3>
+				<nav aria-labelledby="footer-company-title">
 					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
 						<li>
 							<a class="inline-link" href={localizeHref("/#format")}>
@@ -40,8 +42,10 @@ const contactData = getContactData();
 				</nav>
 			</div>
 			<div class="w-fit">
-				<h3 class="text-xl mb-8">{m.footer_documents_title()}</h3>
-				<nav>
+				<h3 id="footer-documents-title" class="text-xl mb-8">
+					{m.footer_documents_title()}
+				</h3>
+				<nav aria-labelledby="footer-documents-title">
 					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
 						<li>
 							<a class="inline-link" href={localizeHref("/politics")}>
@@ -77,7 +81,7 @@ const contactData = getContactData();
 					{
 						contactData.phones.map((phone) => (
 							<li class="flex items-center gap-2">
-								<Phone class="stroke-primary" />
+								<Phone class="stroke-primary" aria-hidden="true" />
 								<a class="inline-link font-normal text-text-dark" href={phone.href}>
 									{phone.display}
 								</a>
@@ -85,7 +89,7 @@ const contactData = getContactData();
 						))
 					}
 					<li class="flex items-center gap-2">
-						<Mail class="stroke-primary" />
+						<Mail class="stroke-primary" aria-hidden="true" />
 						<a
 							class="inline-link font-normal text-text-dark"
 							href={contactData.emailHref}

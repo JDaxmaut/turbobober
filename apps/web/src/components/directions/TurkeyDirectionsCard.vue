@@ -177,7 +177,7 @@ const turkeyDirections = [
           class="font-normal flex flex-row gap-4 items-center justify-start text-xl"
         >
           <div class="p-2 rounded-md bg-primary/10">
-            <SquarePlus class="text-primary/70" />
+            <SquarePlus class="text-primary/70" aria-hidden="true" />
           </div>
           <span>{{ direction.title }}</span>
         </AccordionTrigger>

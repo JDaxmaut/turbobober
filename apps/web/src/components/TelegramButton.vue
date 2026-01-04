@@ -12,7 +12,7 @@ const { href, label } = defineProps<{
   <Button as-child class="py-8 text-xl">
     <a :href="href" target="_blank">
       {{ label }}
-      <ExternalLink class="size-5" />
+      <ExternalLink class="size-5" aria-hidden="true" />
     </a>
   </Button>
 </template>

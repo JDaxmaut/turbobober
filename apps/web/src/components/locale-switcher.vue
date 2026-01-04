@@ -40,7 +40,7 @@ const getLocaleLabel = (value: Locale): string => localeLabels[value];
   >
     <SelectTrigger>
       <SelectValue>
-        <Globe class="size-4" />
+        <Globe class="size-4" aria-hidden="true" />
         <template v-if="locale === 'ru'">{{ getLocaleLabel("ru") }}</template>
         <template v-if="locale === 'en'">{{ getLocaleLabel("en") }}</template>
       </SelectValue>

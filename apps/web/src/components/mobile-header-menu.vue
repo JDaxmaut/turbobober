@@ -31,7 +31,7 @@ const closeSheet = () => {
           size="icon"
           class="fixed right-4 top-4 z-50 bg-transparent hover:bg-transparent"
         >
-          <Menu class="size-5" />
+          <Menu class="size-5" aria-hidden="true" />
           <span class="sr-only">{{ m.mobile_menu_open_label() }}</span>
         </Button>
       </SheetTrigger>
@@ -52,7 +52,7 @@ const closeSheet = () => {
             <img class="object-contain" src="/logo.png" :alt="m.logo_alt()" />
           </a>
         </SheetHeader>
-        <nav class="flex flex-col gap-4 px-2 text-lg">
+        <nav class="flex flex-col gap-4 px-2 text-lg" :aria-label="m.nav_main_label()">
           <a
             :href="localizeHref('/#format')"
             class="font-medium"
@@ -87,7 +87,7 @@ const closeSheet = () => {
             class="w-full justify-center"
             @click="closeSheet"
           >
-            <Phone class="stroke-text-light mr-1" />
+            <Phone class="stroke-text-light mr-1" aria-hidden="true" />
             {{ m.contact_button() }}
           </ContactUsButton>
           <LocaleSwitcher className="w-full" />

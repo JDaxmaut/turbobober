@@ -56,6 +56,8 @@ onMounted(() => {
     <div
       v-if="isVisible"
       class="pointer-events-auto w-full max-w-3xl rounded-2xl border border-border bg-card/95 px-6 py-5 text-foreground shadow-2xl backdrop-blur"
+      role="region"
+      :aria-label="m.cookie_banner_label()"
       :class="[
         isClosing
           ? 'animate-out fade-out slide-out-to-bottom-4 duration-300'

@@ -33,7 +33,7 @@ import { m } from "@/paraglide/messages";
 				<Card class="p-4 gap-2">
 					<h3 class="text-2xl flex flex-row items-center gap-4">
 						{m.hero_request_choice_title()}
-						<Search class="text-muted-foreground/70" />
+						<Search class="text-muted-foreground/70" aria-hidden="true" />
 					</h3>
 					<p class="text-lg">
 						{m.hero_request_choice_desc()}
@@ -42,7 +42,7 @@ import { m } from "@/paraglide/messages";
 				<Card class="p-4 gap-2">
 					<h3 class="text-2xl flex flex-row items-center gap-4">
 						{m.hero_request_contradictions_title()}
-						<Split class="text-muted-foreground/70" />
+						<Split class="text-muted-foreground/70" aria-hidden="true" />
 					</h3>
 					<p class="text-lg">
 						{m.hero_request_contradictions_desc()}
@@ -51,7 +51,10 @@ import { m } from "@/paraglide/messages";
 				<Card class="p-4 gap-2">
 					<h3 class="text-2xl flex flex-row items-center gap-4">
 						{m.hero_request_risks_title()}
-						<ChartColumnDecreasing class="text-muted-foreground/70" />
+						<ChartColumnDecreasing
+							class="text-muted-foreground/70"
+							aria-hidden="true"
+						/>
 					</h3>
 					<p class="text-lg">
 						{m.hero_request_risks_desc()}
@@ -60,7 +63,7 @@ import { m } from "@/paraglide/messages";
 				<Card class="p-4 gap-2">
 					<h3 class="text-2xl flex flex-row items-center gap-4">
 						{m.hero_request_confidentiality_title()}
-						<Lock class="text-muted-foreground/70" />
+						<Lock class="text-muted-foreground/70" aria-hidden="true" />
 					</h3>
 					<p class="text-lg">
 						{m.hero_request_confidentiality_desc()}
@@ -69,7 +72,7 @@ import { m } from "@/paraglide/messages";
 				<Card class="p-4 gap-2">
 					<h3 class="text-2xl flex flex-row items-center gap-4">
 						{m.hero_request_delegation_title()}
-						<Handshake class="text-muted-foreground/70" />
+						<Handshake class="text-muted-foreground/70" aria-hidden="true" />
 					</h3>
 					<p class="text-lg">
 						{m.hero_request_delegation_desc()}
@@ -104,7 +107,10 @@ import { m } from "@/paraglide/messages";
 					</div>
 				</div>
 				<CardContent class="flex flex-row gap-6">
-					<Quote class="text-transparent h-fit w-32 fill-primary/50" />
+					<Quote
+						class="text-transparent h-fit w-32 fill-primary/50"
+						aria-hidden="true"
+					/>
 					<em class="text-muted-foreground text-lg">{m.hero_agent_quote()}</em>
 				</CardContent>
 			</Card>

@@ -17,7 +17,7 @@ import { m } from "@/paraglide/messages";
 <template>
   <slot />
   <Dialog v-model:open="dialogStore.isOpen.value">
-    <DialogContent>
+    <DialogContent id="feedback-dialog">
       <DialogHeader>
         <DialogTitle>{{ m.feedback_dialog_title() }}</DialogTitle>
         <DialogDescription>
