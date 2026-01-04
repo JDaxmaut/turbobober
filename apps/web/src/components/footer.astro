@@ -4,6 +4,9 @@ import Logo from "./logo.astro";
 import { Mail, MapPin, Phone } from "lucide-vue-next";
 import { localizeHref } from "@/paraglide/runtime";
 import { m } from "@/paraglide/messages";
+import { getContactData } from "@/lib/contact-data";
+
+const contactData = getContactData();
 ---
 
 <footer class="bg-primary/10 py-16 px-2 lg:px-0">
@@ -61,27 +64,36 @@ import { m } from "@/paraglide/messages";
 					</div>
 
 					<p class="text-text-muted text-lg">
-						{m.footer_company_name()}
+						{contactData.company.name}
 						<br />
-						{m.footer_company_inn()}
+						{contactData.company.inn}
 					</p>
 				</div>
 				<ul class="[&_a]:text-lg space-y-2">
-					<li class="flex items-center gap-2">
-						<Phone class="stroke-primary" />
-						<a class="link font-normal text-text-dark" href="#">
-							+7 (495) 123-45-67
-						</a>
-					</li>
+					{
+						contactData.phones.map((phone) => (
+							<li class="flex items-center gap-2">
+								<Phone class="stroke-primary" />
+								<a class="link font-normal text-text-dark" href={phone.href}>
+									{phone.display}
+								</a>
+							</li>
+						))
+					}
 					<li class="flex items-center gap-2">
 						<Mail class="stroke-primary" />
-						<a class="link font-normal text-text-dark" href="#">
-							info@wellness.com
+						<a
+							class="link font-normal text-text-dark"
+							href={contactData.emailHref}
+						>
+							{contactData.email}
 						</a>
 					</li>
 					<li class="flex items-center gap-2">
 						<MapPin class="stroke-primary" />
-						<span class="text-text-muted">{m.footer_address_label()}</span>
+						<span class="text-text-muted">
+							{contactData.company.legalAddress}
+						</span>
 					</li>
 				</ul>
 			</div>
