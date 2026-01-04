@@ -27,12 +27,12 @@ export default defineConfig({
   vite: {
     server: {
       host: true,
-      allowedHosts: [
-        "roughy-gorgeous-flea.ngrok-free.app",
-        "jvse89-188-233-81-95.ru.tuna.am",
-        "jzwaf6-188-233-81-95.ru.tuna.am",
-      ],
+			port: 4321,
     },
+		preview: {
+			host: true,
+			port: 4321,
+		},
     plugins: [
       tailwindcss(),
       paraglideVitePlugin({
