@@ -13,8 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { m } from "@/paraglide/messages";
 import { ref } from "vue";
-import { PayloadSDK } from "@payloadcms/sdk";
-import type { Config } from "@repo/cms";
+import { createCmsSdk } from "@/lib/create-cms-sdk";
 
 const errorMessage = ref<string>();
 const successMessage = ref<string>();
@@ -49,9 +48,7 @@ const formSchema = z.object({
 
 export type FormData = z.infer<typeof formSchema>;
 
-const sdk = new PayloadSDK<Config>({
-  baseURL: "http://localhost:3002/api",
-});
+const sdk = createCmsSdk();
 
 async function createFeedbackRequest(data: FormData): Promise<boolean> {
   try {
