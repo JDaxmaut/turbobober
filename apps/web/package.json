@@ -5,9 +5,9 @@
   "scripts": {
     "dev": "astro dev --host",
     "build": "astro build",
-    "start": "astro preview --host 0.0.0.0",
+    "preview": "astro preview",
     "astro": "astro",
-		"start_node": "node ./dist/server/entry.mjs"
+		"start": "node ./dist/server/entry.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^9.5.1",

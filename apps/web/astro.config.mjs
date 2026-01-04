@@ -26,11 +26,11 @@ export default defineConfig({
   },
   vite: {
     server: {
-      host: true,
+			host: '0.0.0.0',
 			port: 4321,
     },
 		preview: {
-			host: true,
+			host: '0.0.0.0',
 			port: 4321,
 		},
     plugins: [
