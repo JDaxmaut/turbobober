@@ -3,7 +3,7 @@
   "tasks": {
     "build": {
       "outputs": [".next/**", "!.next/cache/**"],
-      "env": ["MONGODB_URI", "PAYLOAD_SECRET"]
+      "env": ["DATABASE_URL", "PAYLOAD_SECRET"]
     }
   }
 }

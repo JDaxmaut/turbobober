@@ -18,10 +18,22 @@ if (!secret) {
   console.warn('WARNING: PAYLOAD_SECRET missing')
 }
 
+const publicSecret = process.env.PUBLIC_PAYLOAD_SECRET
+if (!publicSecret) {
+  console.warn('WARNING: PUBLIC_PAYLOAD_SECRET missing')
+}
+
 const dbString = process.env.DATABASE_URL
 if (!dbString) {
   console.warn('WARNING: DATABASE_URL missing')
 }
+
+const publicDbString = process.env.PUBLIC_DATABASE_URL
+if (!publicDbString) {
+  console.warn('WARNING: PUBLIC_DATABASE_URL missing')
+}
+
+console.log(JSON.stringify(process.env));
 
 export default buildConfig({
   admin: {
@@ -34,13 +46,13 @@ export default buildConfig({
   // cors: ['http://localhost:4321'],
   collections: [Users, Media, FeedbackRequest],
   editor: lexicalEditor(),
-  secret: secret || '',
+  secret: secret ?? publicSecret ?? "",
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
     pool: {
-      connectionString: dbString,
+      connectionString: dbString ?? publicDbString ?? "",
     },
   }),
   // db: sqliteAdapter({
