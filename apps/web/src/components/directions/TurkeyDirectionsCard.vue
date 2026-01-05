@@ -156,6 +156,19 @@ const turkeyDirections = [
       m.turkey_direction_bariatric_option3(),
     ],
   },
+  {
+    title: m.turkey_direction_oncology_title(),
+    options: [
+      m.turkey_direction_oncology_option1(),
+      m.turkey_direction_oncology_option2(),
+      m.turkey_direction_oncology_option3(),
+      m.turkey_direction_oncology_option4(),
+      m.turkey_direction_oncology_option5(),
+      m.turkey_direction_oncology_option6(),
+      m.turkey_direction_oncology_option7(),
+      m.turkey_direction_oncology_option8(),
+    ],
+  },
 ];
 </script>
 

@@ -53,11 +53,13 @@ const contactData = getContactData();
 							</a>
 						</li>
 						<li>
-							<a class="inline-link" href="#">{m.footer_terms_link()}</a>
-						</li>
-						<li>
 							<a class="inline-link" href={localizeHref("/user-agreement")}>
 								{m.footer_user_agreement_link()}
+							</a>
+						</li>
+						<li>
+							<a class="inline-link text-primary" href="/договор.docx" download>
+								{m.contacts_documents_contract()}
 							</a>
 						</li>
 					</ul>
@@ -82,7 +84,10 @@ const contactData = getContactData();
 						contactData.phones.map((phone) => (
 							<li class="flex items-center gap-2">
 								<Phone class="stroke-primary" aria-hidden="true" />
-								<a class="inline-link font-normal text-text-dark" href={phone.href}>
+								<a
+									class="inline-link font-normal text-text-dark"
+									href={phone.href}
+								>
 									{phone.display}
 								</a>
 							</li>

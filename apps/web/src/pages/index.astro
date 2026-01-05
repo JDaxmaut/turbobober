@@ -12,9 +12,10 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { Check, SquarePlus, Coins, TimerOff, Zap } from "lucide-vue-next";
-import RussianDirectionsCard from "@/components/directions/RussianDirectionsCard.vue";
+import RussianSouthDirectionsCard from "@/components/directions/RussianSouthDirectionsCard.vue";
 import TurkeyDirectionsCard from "@/components/directions/TurkeyDirectionsCard.vue";
 import { m } from "@/paraglide/messages";
+import RussianDirectionsCard from "@/components/directions/RussianDirectionsCard.vue";
 
 const otherDirections = [
 	m.other_direction_second_opinion(),
@@ -203,11 +204,11 @@ const reviews = [
 	</section>
 	<section class="container mx-auto">
 		<div class="text-center mx-auto max-w-5xl space-y-12">
-			<h2>{m.health_title()}</h2>
+			<h2 class="text-3xl lg:text-4xl">{m.health_title()}</h2>
 			<p>
 				{m.health_desc()}
 			</p>
-			<ContactUsButton class="page-button" client:load>
+			<ContactUsButton class="page-button text-base! lg:text-xl" client:load>
 				{m.health_cta()}
 			</ContactUsButton>
 			<p class="text-base mt-2">{m.health_note()}</p>
@@ -215,11 +216,11 @@ const reviews = [
 	</section>
 
 	<section
-		class="container mx-auto space-y-18"
+		class="px-2 lg:px-8 space-y-18"
 		id="directions"
 		aria-labelledby="directions-label"
 	>
-		<div class="text-center">
+		<div class="text-center container mx-auto">
 			<h2 id="directions-label" class="mb-4">{m.directions_title()}</h2>
 			<p>
 				{m.directions_desc()}
@@ -227,13 +228,17 @@ const reviews = [
 		</div>
 
 		<div class="flex flex-col lg:flex-row gap-12 lg:gap-24">
-			<div class="w-full lg:w-4/7">
+			<div class="w-full lg:w-1/3">
 				<h3 class="text-3xl mb-8 text-center lg:text-start">{m.directions_turkey_title()}</h3>
 				<TurkeyDirectionsCard client:load />
 			</div>
-			<div class="w-full lg:w-3/7 space-y-12">
-				<h3 class="text-3xl mb-8 text-center lg:text-start">{m.directions_russia_title()}</h3>
+			<div class="w-full lg:w-1/3">
+				<h3 class="text-3xl mb-8 text-center lg:text-start">Медицина в России</h3>
 				<RussianDirectionsCard client:load />
+			</div>
+			<div class="w-full lg:w-1/3 space-y-12">
+				<h3 class="text-3xl my-8 text-center lg:text-start">{m.directions_russia_title()}</h3>
+				<RussianSouthDirectionsCard client:load />
 				<h3 class="text-3xl my-8 text-center lg:text-start">{m.directions_other_title()}</h3>
 				<Card class="p-4 bg-bg">
 					<ul class="divide-y divide-primary/20">
@@ -280,8 +285,8 @@ const reviews = [
 		<div class="grid lg:grid-cols-3 gap-12 lg:gap-8">
 			<Card class="flex flex-col gap-12">
 				<CardHeader class="space-y-4">
-					<CardTitle class="text-2xl">{m.pricing_basic_title()}</CardTitle>
-					<span class="text-primary font-bold text-5xl">
+					<CardTitle class="text-lg lg:text-2xl">{m.pricing_basic_title()}</CardTitle>
+					<span class="text-primary font-bold text-3xl lg:text-5xl">
 						{m.pricing_basic_price()}
 					</span>
 					<p class="text-xl">{m.pricing_basic_duration()}</p>
@@ -325,8 +330,8 @@ const reviews = [
 			</Card>
 			<Card class="flex flex-col gap-12 lg:scale-105 border-3 border-primary/40">
 				<CardHeader class="space-y-4">
-					<CardTitle class="text-2xl">{m.pricing_standard_title()}</CardTitle>
-					<span class="font-bold text-5xl">{m.pricing_standard_price()}</span>
+					<CardTitle class="text-lg lg:text-2xl">{m.pricing_standard_title()}</CardTitle>
+					<span class="font-bold text-3xl lg:text-5xl">{m.pricing_standard_price()}</span>
 					<p class="text-xl">{m.pricing_standard_duration()}</p>
 				</CardHeader>
 				<CardContent>
@@ -373,8 +378,8 @@ const reviews = [
 			</Card>
 			<Card class="flex flex-col gap-12">
 				<CardHeader class="space-y-4">
-					<CardTitle class="text-2xl">{m.pricing_premium_title()}</CardTitle>
-					<span class="font-bold text-5xl">{m.pricing_premium_price()}</span>
+					<CardTitle class="text-lg lg:text-2xl">{m.pricing_premium_title()}</CardTitle>
+					<span class="font-bold text-3xl lg:text-5xl ">{m.pricing_premium_price()}</span>
 					<p class="text-xl">{m.pricing_premium_duration()}</p>
 				</CardHeader>
 				<CardContent>
