@@ -5,26 +5,40 @@ import DialogProvider from "@/components/dialog-provider.vue";
 import Footer from "../components/footer.astro";
 import CookieBanner from "@/components/cookie-banner.vue";
 import { m } from "@/paraglide/messages";
+import { getLocale } from "@/paraglide/runtime";
 
-// import { PayloadSDK } from "@payloadcms/sdk";
-// import type { Config } from "@repo/cms";
-//
-// const sdk = new PayloadSDK<Config>({
-// 	baseURL: "http://localhost:3001/api",
-// });
-//
-// const tests = await sdk.find({
-// 	collection: "test",
-// });
+const locale = getLocale();
+const siteName = m.site_name();
+const siteTitle = m.site_title();
+const siteDescription = m.site_description();
+const siteKeywords = m.site_keywords();
+const canonicalUrl = new URL(Astro.url.pathname, Astro.url.origin).toString();
+const ogImageUrl = new URL("/logo.png", Astro.url.origin).toString();
+const ogLocale = locale === "ru" ? "ru_RU" : "en_US";
 ---
 
-<html lang="en">
+<html lang={locale}>
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{m.site_title()}</title>
+		<title>{siteTitle}</title>
+		<meta name="description" content={siteDescription} />
+		<meta name="keywords" content={siteKeywords} />
+		<meta name="robots" content="index,follow" />
+		<link rel="canonical" href={canonicalUrl} />
+		<meta property="og:title" content={siteTitle} />
+		<meta property="og:description" content={siteDescription} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:site_name" content={siteName} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:locale" content={ogLocale} />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={siteTitle} />
+		<meta name="twitter:description" content={siteDescription} />
+		<meta name="twitter:image" content={ogImageUrl} />
 	</head>
 	<body class="antialiased">
 		<DialogProvider client:load>

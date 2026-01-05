@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://medical-tour-agent.ru/sitemap.xml
+Host: medical-tour-agent.ru
