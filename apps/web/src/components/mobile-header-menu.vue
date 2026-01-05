@@ -23,7 +23,7 @@ const closeSheet = () => {
 </script>
 
 <template>
-  <div class="lg:hidden">
+  <div class="xl:hidden">
     <Sheet v-model:open="isOpen">
       <SheetTrigger as-child>
         <Button
