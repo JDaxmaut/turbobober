@@ -13,6 +13,16 @@ import { FeedbackRequest } from './collections/FeedbackRequest'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+const secret = process.env.PAYLOAD_SECRET
+if (!secret) {
+  throw new Error('PAYLOAD_SECRET is not set')
+}
+
+const dbString = process.env.DATABASE_URL
+if (!dbString) {
+  throw new Error('DATABASE_URL is not set')
+}
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -24,13 +34,13 @@ export default buildConfig({
   cors: ['http://localhost:4321'],
   collections: [Users, Media, FeedbackRequest],
   editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || '',
+  secret, 
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
     pool: {
-      connectionString: process.env.DATABASE_URL,
+      connectionString: dbString,
     },
   }),
   // db: sqliteAdapter({
