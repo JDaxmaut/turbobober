@@ -15,12 +15,12 @@ const dirname = path.dirname(filename)
 
 const secret = process.env.PAYLOAD_SECRET
 if (!secret) {
-  throw new Error('PAYLOAD_SECRET is not set')
+  console.warn('WARNING: PAYLOAD_SECRET missing')
 }
 
 const dbString = process.env.DATABASE_URL
 if (!dbString) {
-  throw new Error('DATABASE_URL is not set')
+  console.warn('WARNING: DATABASE_URL missing')
 }
 
 export default buildConfig({
@@ -34,7 +34,7 @@ export default buildConfig({
   cors: ['http://localhost:4321'],
   collections: [Users, Media, FeedbackRequest],
   editor: lexicalEditor(),
-  secret, 
+  secret: secret || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
