@@ -13,7 +13,7 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
-	serverURL: 'https://api.medical-tour-agent.ru/',
+	serverURL: 'https://api.medical-tour-agent.ru',
   admin: {
     user: Users.slug,
     importMap: {
