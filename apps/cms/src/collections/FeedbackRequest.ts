@@ -1,10 +1,48 @@
-import { CollectionConfig } from 'payload'
+import { FeedbackRequest as TypeFeedbackRequest } from '@/payload-types'
+import { CollectionAfterChangeHook, CollectionConfig } from 'payload'
+
+const afterChangeHook: CollectionAfterChangeHook<TypeFeedbackRequest> = async ({
+  doc,
+  operation,
+}) => {
+  if (operation !== 'create') return
+
+  const surveyId = process.env.SURVEY_ID
+  if (!surveyId) {
+    console.error('SURVEY_ID is not set')
+    return
+  }
+
+  try {
+    const body = {
+      name: doc.Name,
+      email: doc.Email,
+      telephone: doc.Telephone,
+      message: doc.Message,
+    }
+
+    const res = await fetch(`https://api.forms.yandex.net/v1/surveys/${surveyId}/form`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+    })
+
+    const json = await res.json()
+    if (!res.ok) {
+      console.error('Error submitting feedback')
+      console.error(json)
+    }
+    console.log('Feedback submitted successfully')
+    console.log(json)
+  } catch (error) {
+    console.error('Error submitting feedback')
+    console.error(error)
+  }
+}
 
 export const FeedbackRequest: CollectionConfig = {
   slug: 'feedback-request',
   access: {
     create: () => true,
-    read: () => true,
   },
   fields: [
     {
@@ -37,4 +75,7 @@ export const FeedbackRequest: CollectionConfig = {
       required: true,
     },
   ],
+  hooks: {
+    afterChange: [afterChangeHook],
+  },
 }

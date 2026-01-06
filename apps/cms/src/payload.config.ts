@@ -1,4 +1,3 @@
-import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
@@ -14,14 +13,15 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
+	serverURL: 'https://api.medical-tour-agent.ru/',
   admin: {
     user: Users.slug,
     importMap: {
       baseDir: path.resolve(dirname),
     },
   },
-  csrf: ['https://medical-tour-agent.ru'],
-  cors: ['https://medical-tour-agent.ru'],
+  csrf: ['https://medical-tour-agent.ru/'],
+  cors: ['https://medical-tour-agent.ru/'],
   collections: [Users, Media, FeedbackRequest],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
@@ -33,11 +33,6 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL,
     },
   }),
-  // db: sqliteAdapter({
-  //   client: {
-  //     url: process.env.DATABASE_URI || '',
-  //   },
-  // }),
   sharp,
   plugins: [],
 })
