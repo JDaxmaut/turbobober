@@ -275,11 +275,25 @@ const russianDirections = [
   },
 ];
 
+// const directions = [
+//   ...russianSouthDirections.map((d) => d.title),
+//   ...russianDirections.map((d) => d.title),
+//   ...otherDirections,
+// ];
+
 const directions = [
-  ...russianSouthDirections.map((d) => d.title),
-  ...russianDirections.map((d) => d.title),
-  ...otherDirections,
-];
+"Кардиология",
+"Неврология",
+"Ортопедия и травматология",
+"Оториноларингология",
+"Онкология",
+"Реабилитация",
+"Репродуктивная медицина",
+"Центр лечения мигрени",
+"Хирургия",
+"Урология и андрология",
+"Детская неврология и восстановление",
+]
 const middle = Math.ceil(directions.length / 2);
 
 const left = directions.slice(0, middle);
