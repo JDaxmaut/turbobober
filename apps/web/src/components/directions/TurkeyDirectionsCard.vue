@@ -79,6 +79,17 @@ const turkeyDirections = [
       m.turkey_direction_aesthetic_option6(),
     ],
   },
+  {
+    title: m.turkey_direction_reproductive_title(),
+    options: [
+      m.turkey_direction_reproductive_option1(),
+      m.turkey_direction_reproductive_option2(),
+      m.turkey_direction_reproductive_option3(),
+      m.turkey_direction_reproductive_option4(),
+      m.turkey_direction_reproductive_option5(),
+      m.turkey_direction_reproductive_option6(),
+    ],
+  },
 ];
 </script>
 
