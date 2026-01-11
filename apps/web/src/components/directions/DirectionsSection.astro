@@ -28,12 +28,10 @@ import OtherServicesCard from "./OtherServicesCard.vue";
 		</div>
 		<div class="w-full space-y-8">
 			<h3 class="text-3xl mb-4 text-center lg:text-start">
-				Другие направления — по индивидуальному запросу (Турция и Россия)
+				{m.directions_other_request_title()}
 			</h3>
 			<p class="text-lg lg:text-2xl">
-				В отдельных случаях, при наличии медицинских показаний и после
-				предварительного анализа документов, могу помочь с организацией лечения
-				по другим направлениям через проверенные партнёрские клиники
+				{m.directions_other_request_desc()}
 			</p>
 			<OtherDirectionsCard client:load />
 		</div>
@@ -50,8 +48,7 @@ import OtherServicesCard from "./OtherServicesCard.vue";
 	</div>
 	<div class="text-center">
 		<p>
-			Важно: Я не ставлю диагнозы и не назначаю лечение. Все медицинские решения
-			принимаются врачами клиник.
+			{m.directions_disclaimer()}
 		</p>
 	</div>
 </section>

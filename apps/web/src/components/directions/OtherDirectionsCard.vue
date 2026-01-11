@@ -3,17 +3,17 @@ import { Card } from "@/components/ui/card";
 import { m } from "@/paraglide/messages";
 
 const directions = [
-  "Кардиология",
-  "Неврология",
-  "Ортопедия и травматология",
-  "Оториноларингология",
-  "Онкология",
-  "Реабилитация",
-  "Репродуктивная медицина",
-  "Центр лечения мигрени",
-  "Хирургия",
-  "Урология и андрология",
-  "Детская неврология и восстановление",
+  m.other_direction_cardiology(),
+  m.other_direction_neurology(),
+  m.other_direction_orthopedics(),
+  m.other_direction_otolaryngology(),
+  m.other_direction_oncology(),
+  m.other_direction_rehabilitation(),
+  m.other_direction_reproductive_medicine(),
+  m.other_direction_migraine_center(),
+  m.other_direction_surgery(),
+  m.other_direction_urology_and_andrology(),
+  m.other_direction_pediatric_neurology(),
 ];
 const middle = Math.ceil(directions.length / 2);
 
