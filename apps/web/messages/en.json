@@ -49,6 +49,8 @@
   "contacts_details_inn": "Tax ID",
   "contacts_details_legal_address": "Legal address",
   "contacts_documents_contract": "Contract",
+  "contacts_documents_consent": "Personal data processing consent document",
+  "contacts_documents_transborder_consent": "Cross-border personal data transfer consent document",
   "footer_company_title": "Company",
   "footer_documents_title": "Documents",
   "footer_policy_link": "Policy",

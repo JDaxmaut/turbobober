@@ -49,6 +49,8 @@
   "contacts_details_inn": "ИНН",
   "contacts_details_legal_address": "Юр. адрес",
   "contacts_documents_contract": "Договор",
+  "contacts_documents_consent": "Документ согласие на обработку персональных данных",
+  "contacts_documents_transborder_consent": "Документ согласие на трансграничную передачу персональных данных",
   "footer_company_title": "Компания",
   "footer_documents_title": "Документы",
   "footer_policy_link": "Политика конфиденциальности",
