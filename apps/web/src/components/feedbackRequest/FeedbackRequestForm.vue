@@ -11,7 +11,9 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import { m } from "@/paraglide/messages";
+import { localizeHref } from "@/paraglide/runtime";
 import { ref } from "vue";
 import { createCmsSdk } from "@/lib/create-cms-sdk";
 
@@ -44,6 +46,9 @@ const formSchema = z.object({
   message: z
     .string({ message: m.feedback_form_message_required() })
     .max(1000, { message: m.feedback_form_message_max() }),
+  consent: z
+    .boolean()
+    .refine((value) => value, { message: m.feedback_form_consent_required() }),
 });
 
 export type FormData = z.infer<typeof formSchema>;
@@ -76,6 +81,7 @@ const form = useForm({
     email: "",
     telephone: "",
     message: "",
+    consent: false,
   },
   validators: {
     onSubmit: formSchema,
@@ -186,6 +192,34 @@ function isInvalid(field: any) {
           <FieldDescription>
             {{ m.feedback_form_message_help() }}
           </FieldDescription>
+          <FieldError
+            v-if="isInvalid(field)"
+            :errors="field.state.meta.errors"
+          />
+        </Field>
+      </form.Field>
+      <form.Field name="consent" #default="{ field }">
+        <Field :data-invalid="isInvalid(field)">
+          <div class="flex items-start gap-3">
+            <Checkbox
+							class="mt-1"
+              :id="field.name"
+              :name="field.name"
+              :checked="field.state.value"
+              @update:checked="field.handleChange"
+              @blur="field.handleBlur"
+              :aria-invalid="isInvalid(field)"
+            />
+            <FieldLabel :for="field.name" class="text-sm font-normal leading-6">
+              <span class="inline">
+                {{ m.feedback_form_consent_text() }}
+                <a
+                  class="inline-link text-primary p-0"
+                  :href="localizeHref('/user-agreement')"
+                >{{ m.feedback_form_consent_link() }}</a>.
+              </span>
+            </FieldLabel>
+          </div>
           <FieldError
             v-if="isInvalid(field)"
             :errors="field.state.meta.errors"
