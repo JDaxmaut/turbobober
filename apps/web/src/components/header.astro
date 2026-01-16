@@ -2,7 +2,7 @@
 import LocaleSwitcher from "./locale-switcher.vue";
 import { Phone } from "lucide-vue-next";
 import ContactUsButton from "./contact-us-button.vue";
-import Logo from "./logo.astro";
+import Logo from "./logo.vue";
 import HeaderNavMenu from "./header-nav-menu.vue";
 import MobileHeaderMenu from "./mobile-header-menu.vue";
 import { m } from "@/paraglide/messages";
@@ -14,7 +14,7 @@ import { m } from "@/paraglide/messages";
 	class="hidden xl:block px-32 border-b border-primary/20 bg-bg-front sticky z-50 top-0 backdrop-blur-2xl w-full"
 >
 	<div class="relative w-full flex justify-center items-center min-h-20">
-		<Logo className="absolute left-0" />
+		<Logo class="absolute left-0" />
 		<nav aria-label={m.nav_main_label()}>
 			<HeaderNavMenu client:load />
 		</nav>
