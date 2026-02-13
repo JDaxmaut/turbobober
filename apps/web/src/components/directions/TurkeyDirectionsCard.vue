@@ -11,6 +11,54 @@ import { m } from "@/paraglide/messages";
 
 const turkeyDirections = [
   {
+    title: m.turkey_direction_oncology_title(),
+    options: [
+      m.turkey_direction_oncology_option1(),
+      m.turkey_direction_oncology_option2(),
+      m.turkey_direction_oncology_option3(),
+    ],
+  },
+  {
+    title: m.turkey_direction_orthopedics_title(),
+    options: [
+      m.turkey_direction_orthopedics_option1(),
+      m.turkey_direction_orthopedics_option2(),
+      m.turkey_direction_orthopedics_option3(),
+      m.turkey_direction_orthopedics_option4(),
+      m.turkey_direction_orthopedics_option5(),
+      m.turkey_direction_orthopedics_option6(),
+      m.turkey_direction_orthopedics_option7(),
+      m.turkey_direction_orthopedics_option8(),
+      m.turkey_direction_orthopedics_option9(),
+      m.turkey_direction_orthopedics_option10(),
+      m.turkey_direction_orthopedics_option11(),
+      m.turkey_direction_orthopedics_option12(),
+      m.turkey_direction_orthopedics_option13(),
+      m.turkey_direction_orthopedics_option14(),
+    ],
+  },
+  {
+    title: m.turkey_direction_transplant_title(),
+    options: [
+      m.turkey_direction_transplant_option1(),
+      m.turkey_direction_transplant_option2(),
+      m.turkey_direction_transplant_option3(),
+      m.turkey_direction_transplant_option4(),
+      m.turkey_direction_transplant_option5(),
+      m.turkey_direction_transplant_option6(),
+      m.turkey_direction_transplant_option7(),
+      m.turkey_direction_transplant_option8(),
+      m.turkey_direction_transplant_option9(),
+      m.turkey_direction_transplant_option10(),
+      m.turkey_direction_transplant_option11(),
+      m.turkey_direction_transplant_option12(),
+      m.turkey_direction_transplant_option13(),
+      m.turkey_direction_transplant_option14(),
+      m.turkey_direction_transplant_option15(),
+      m.turkey_direction_transplant_option16(),
+    ],
+  },
+  {
     title: m.turkey_direction_bariatric_title(),
     options: [
       m.turkey_direction_bariatric_option1(),
