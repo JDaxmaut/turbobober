@@ -10,20 +10,20 @@ import {
 import { m } from "@/paraglide/messages";
 
 const russianDirections = [
-  {
-    title: m.russia_direction_resort_title(),
-    options: [
-      m.russia_direction_resort_option1(),
-      m.russia_direction_resort_option2(),
-      m.russia_direction_resort_option3(),
-      m.russia_direction_resort_option4(),
-      m.russia_direction_resort_option5(),
-      m.russia_direction_resort_option6(),
-      m.russia_direction_resort_option7(),
-      m.russia_direction_resort_option8(),
-      m.russia_direction_resort_option9(),
-    ],
-  },
+  // {
+  //   title: m.russia_direction_resort_title(),
+  //   options: [
+  //     m.russia_direction_resort_option1(),
+  //     m.russia_direction_resort_option2(),
+  //     m.russia_direction_resort_option3(),
+  //     m.russia_direction_resort_option4(),
+  //     m.russia_direction_resort_option5(),
+  //     m.russia_direction_resort_option6(),
+  //     m.russia_direction_resort_option7(),
+  //     m.russia_direction_resort_option8(),
+  //     m.russia_direction_resort_option9(),
+  //   ],
+  // },
   {
     title: m.russia_direction_rehab_title(),
     options: [
