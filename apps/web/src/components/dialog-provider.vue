@@ -3,13 +3,10 @@ import { dialogStore } from "@/composables/dialogStore";
 import FeedbackRequestForm from "@/components/feedbackRequest/FeedbackRequestForm.vue";
 import {
   Dialog,
-  DialogClose,
-  DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
+  DialogScrollContent,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import { m } from "@/paraglide/messages";
 </script>
@@ -17,7 +14,7 @@ import { m } from "@/paraglide/messages";
 <template>
   <slot />
   <Dialog v-model:open="dialogStore.isOpen.value">
-    <DialogContent id="feedback-dialog">
+    <DialogScrollContent id="feedback-dialog">
       <DialogHeader>
         <DialogTitle>{{ m.feedback_dialog_title() }}</DialogTitle>
         <DialogDescription>
@@ -25,6 +22,6 @@ import { m } from "@/paraglide/messages";
         </DialogDescription>
       </DialogHeader>
       <FeedbackRequestForm />
-    </DialogContent>
+    </DialogScrollContent>
   </Dialog>
 </template>
