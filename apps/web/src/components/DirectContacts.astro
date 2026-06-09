@@ -1,0 +1,46 @@
+---
+import { Phone } from "lucide-vue-next";
+import { getContactData } from "@/lib/contact-data";
+import { m } from "@/paraglide/messages";
+
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+const contactData = getContactData();
+const phone = contactData.phones[0];
+---
+
+<div
+	class:list={[
+		"flex flex-col sm:flex-row items-center justify-center gap-4",
+		className,
+	]}
+>
+	<a
+		href={phone.href}
+		class="group flex items-center gap-3 rounded-full border border-primary/20 bg-bg-front px-5 py-3 text-lg font-medium text-text-dark shadow-sm transition hover:border-primary/50 hover:shadow-md focus"
+	>
+		<span
+			class="flex size-9 items-center justify-center rounded-full bg-primary/10 text-primary"
+		>
+			<Phone class="size-5" aria-hidden="true" />
+		</span>
+		{phone.display}
+	</a>
+	<a
+		href={contactData.telegram.url}
+		target="_blank"
+		rel="noopener"
+		class="group flex items-center gap-3 rounded-full bg-[#229ED9] px-5 py-3 text-lg font-medium text-white shadow-sm transition hover:bg-[#1c8cc0] hover:shadow-md focus"
+	>
+		<img
+			src="/telegram_logo.svg"
+			alt=""
+			class="size-7"
+			aria-hidden="true"
+		/>
+		{m.contacts_telegram_button()}
+	</a>
+</div>

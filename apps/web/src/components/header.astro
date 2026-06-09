@@ -6,6 +6,10 @@ import Logo from "./logo.vue";
 import HeaderNavMenu from "./header-nav-menu.vue";
 import MobileHeaderMenu from "./mobile-header-menu.vue";
 import { m } from "@/paraglide/messages";
+import { getContactData } from "@/lib/contact-data";
+
+const contactData = getContactData();
+const phone = contactData.phones[0];
 ---
 
 <MobileHeaderMenu client:load />
@@ -14,7 +18,30 @@ import { m } from "@/paraglide/messages";
 	class="hidden xl:block px-32 border-b border-primary/20 bg-bg-front sticky z-50 top-0 backdrop-blur-2xl w-full"
 >
 	<div class="relative w-full flex justify-center items-center min-h-20">
-		<Logo class="absolute left-0" />
+		<div class="absolute left-0 flex items-center gap-5">
+			<Logo />
+			<a
+				href={phone.href}
+				class="flex items-center gap-2 text-base font-medium text-text-dark transition hover:text-primary focus"
+			>
+				<Phone class="size-5 stroke-primary" aria-hidden="true" />
+				<span class="hidden 2xl:inline">{phone.display}</span>
+			</a>
+			<a
+				href={contactData.telegram.url}
+				target="_blank"
+				rel="noopener"
+				aria-label="Telegram"
+				class="transition hover:opacity-80 focus"
+			>
+				<img
+					src="/telegram_logo.svg"
+					alt=""
+					aria-hidden="true"
+					class="size-7"
+				/>
+			</a>
+		</div>
 		<nav aria-label={m.nav_main_label()}>
 			<HeaderNavMenu client:load />
 		</nav>

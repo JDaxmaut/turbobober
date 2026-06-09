@@ -17,6 +17,7 @@ import TurkeyDirectionsCard from "@/components/directions/TurkeyDirectionsCard.v
 import { m } from "@/paraglide/messages";
 import RussianDirectionsCard from "@/components/directions/RussianDirectionsCard.vue";
 import DirectionsSection from "@/components/directions/DirectionsSection.astro";
+import DirectContacts from "@/components/DirectContacts.astro";
 
 const otherDirections = [
 	m.other_direction_second_opinion(),
@@ -220,11 +221,12 @@ const reviews = [
 
 	<section class="bg-primary/10">
 		<div
-			class="container mx-auto flex flex-col lg:flex-row items-center justify-between py-16"
+			class="container mx-auto flex flex-col lg:flex-row items-center justify-between py-16 px-32"
 		>
 			<div class="mb-8 lg:mb-0">
 				<h2 class="lg:mb-2 mb-4 text-4xl text-center lg:text-start">{m.directions_cta_title()}</h2>
 				<p>{m.directions_cta_desc()}</p>
+				<DirectContacts class="mt-8 sm:justify-start" />
 			</div>
 			<ContactUsButton class="page-button" client:load>
 				{m.directions_cta_button()}
