@@ -25,6 +25,8 @@ export default defineConfig({
     ],
   },
   vite: {
+    // Shared env lives in the repo root
+    envDir: "../..",
     server: {
 			host: '0.0.0.0',
 			port: 4321,
