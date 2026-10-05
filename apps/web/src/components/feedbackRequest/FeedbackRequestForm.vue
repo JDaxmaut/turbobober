@@ -205,8 +205,8 @@ function isInvalid(field: any) {
 							class="mt-1"
               :id="field.name"
               :name="field.name"
-              :checked="field.state.value"
-              @update:checked="field.handleChange"
+              :model-value="field.state.value"
+              @update:model-value="(value) => field.handleChange(value === true)"
               @blur="field.handleBlur"
               :aria-invalid="isInvalid(field)"
             />
