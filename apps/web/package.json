@@ -30,7 +30,6 @@
   },
   "devDependencies": {
     "@inlang/paraglide-js": "2.7.0",
-    "@repo/cms": "workspace:*",
     "globals": "^16.5.0",
     "prettier": "3.7.4",
     "prettier-plugin-astro": "^0.14.1",

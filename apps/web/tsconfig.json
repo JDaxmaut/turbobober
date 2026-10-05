@@ -12,6 +12,10 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      // Types only: not a package dependency, so the web build never pulls in cms deps
+      "@repo/cms": [
+        "../cms/src/index.ts"
       ]
     },
     "jsx": "preserve"
