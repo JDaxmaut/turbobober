@@ -14,7 +14,7 @@ const phone = contactData.phones[0];
 
 <div
 	class:list={[
-		"flex flex-col sm:flex-row items-center justify-center gap-4",
+		"flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4",
 		className,
 	]}
 >
@@ -29,6 +29,19 @@ const phone = contactData.phones[0];
 		</span>
 		{phone.display}
 	</a>
+	{
+		contactData.max.url && (
+			<a
+				href={contactData.max.url}
+				target="_blank"
+				rel="noopener"
+				class="group flex items-center gap-3 rounded-full bg-[#6C5CE7] px-5 py-3 text-lg font-medium text-white shadow-sm transition hover:bg-[#5a4bd1] hover:shadow-md focus"
+			>
+				<img src="/max_logo.svg" alt="" class="size-7" aria-hidden="true" />
+				MAX
+			</a>
+		)
+	}
 	<a
 		href={contactData.telegram.url}
 		target="_blank"
@@ -42,5 +55,19 @@ const phone = contactData.phones[0];
 			aria-hidden="true"
 		/>
 		{m.contacts_telegram_button()}
+	</a>
+	<a
+		href={contactData.whatsapp.url}
+		target="_blank"
+		rel="noopener"
+		class="group flex items-center gap-3 rounded-full bg-[#25D366] px-5 py-3 text-lg font-medium text-white shadow-sm transition hover:bg-[#1ebe5b] hover:shadow-md focus"
+	>
+		<img
+			src="/whatsapp_logo.svg"
+			alt=""
+			class="size-7"
+			aria-hidden="true"
+		/>
+		WhatsApp
 	</a>
 </div>

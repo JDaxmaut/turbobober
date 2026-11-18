@@ -1,4 +1,4 @@
-export type ContactPhone = {
+﻿export type ContactPhone = {
 	display: string;
 	href: string;
 };
@@ -15,6 +15,12 @@ export type ContactData = {
 	telegram: {
 		url: string;
 	};
+	whatsapp: {
+		url: string;
+	};
+	max: {
+		url: string;
+	};
 	company: {
 		name: string;
 		activity: string;
@@ -25,17 +31,22 @@ export type ContactData = {
 
 const baseData = {
 	phones: [
-		// { display: "8 (861) 944-02-44", href: "tel:8619440244" },
-		// { display: "8 (903) 411-02-44", href: "tel:9034110244" },
 		{ display: "+7 (965) 461-07-48", href: "tel:9654610748" },
 	],
 	email: "Med.velnes-tour@yandex.ru",
 	telegram: {
 		url: "https://t.me/medagentour",
 	},
+	whatsapp: {
+		url: "https://wa.me/79654610748",
+	},
+  max: {
+    url: "https://max.ru/channel_medtur",
+  },
 	company: {
 		name: "ООО Велнес-Юг",
-		activity: "Оздоровительный и медицинский туризм. Юг России. Турция.",
+		activity:
+			"Оздоровительный и медицинский туризм. Китай, Турция, Южная Корея и Россия.",
 		inn: "2311382726",
 		legalAddress: "350002, г. Краснодар., ул. Домбайская д 55 к.177",
 	},

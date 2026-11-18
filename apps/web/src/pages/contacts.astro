@@ -63,6 +63,25 @@ const details = [
 					</div>
 				</div>
 			</Card>
+			{
+				contactData.max.url && (
+					<Card class="p-8 flex flex-col gap-4 bg-primary/5 border-border">
+						<div class="w-full flex flex-row items-center gap-8">
+							<img
+								src="/max_logo.svg"
+								alt={m.contacts_max_logo_alt()}
+								class="w-12 h-12 object-cover"
+							/>
+							<h3 class="text-xl font-semibold">{m.contacts_max_title()}</h3>
+						</div>
+						<p class="text-lg mb-4">{m.contacts_max_description()}</p>
+						<TelegramButton
+							href={contactData.max.url}
+							label={m.contacts_max_button()}
+						/>
+					</Card>
+				)
+			}
 			<Card class="p-8 flex flex-col gap-4 bg-primary/5 border-border">
 				<div class="w-full flex flex-row items-center gap-8">
 					<img
@@ -80,6 +99,25 @@ const details = [
 				<TelegramButton
 					href={contactData.telegram.url}
 					label={m.contacts_telegram_button()}
+				/>
+			</Card>
+			<Card class="p-8 flex flex-col gap-4 bg-primary/5 border-border">
+				<div class="w-full flex flex-row items-center gap-8">
+					<img
+						src="/whatsapp_logo.svg"
+						alt={m.contacts_whatsapp_logo_alt()}
+						class="w-12 h-12 object-cover"
+					/>
+					<h3 class="text-xl font-semibold">
+						{m.contacts_whatsapp_title()}
+					</h3>
+				</div>
+				<p class="text-lg mb-4">
+					{m.contacts_whatsapp_description()}
+				</p>
+				<TelegramButton
+					href={contactData.whatsapp.url}
+					label={m.contacts_whatsapp_button()}
 				/>
 			</Card>
 		</section>

@@ -12,12 +12,27 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { Check, SquarePlus, Coins, TimerOff, Zap } from "lucide-vue-next";
-import RussianSouthDirectionsCard from "@/components/directions/RussianSouthDirectionsCard.vue";
-import TurkeyDirectionsCard from "@/components/directions/TurkeyDirectionsCard.vue";
 import { m } from "@/paraglide/messages";
-import RussianDirectionsCard from "@/components/directions/RussianDirectionsCard.vue";
 import DirectionsSection from "@/components/directions/DirectionsSection.astro";
 import DirectContacts from "@/components/DirectContacts.astro";
+
+const freeFeatures = [
+	m.pricing_basic_feature1(),
+	m.pricing_basic_feature2(),
+	m.pricing_basic_feature3(),
+	m.pricing_basic_feature4(),
+	m.pricing_basic_feature5(),
+	m.pricing_basic_feature6(),
+	m.pricing_basic_feature7(),
+];
+
+const premiumFeatures = [
+	m.pricing_premium_feature1(),
+	m.pricing_premium_feature2(),
+	m.pricing_premium_feature3(),
+	m.pricing_premium_feature4(),
+];
+
 
 const otherDirections = [
 	m.other_direction_second_opinion(),
@@ -244,8 +259,8 @@ const reviews = [
 			<p>{m.pricing_desc()}</p>
 		</div>
 
-		<div class="grid lg:grid-cols-3 gap-12 lg:gap-8">
-			<Card class="flex flex-col gap-12">
+		<div class="grid lg:grid-cols-2 gap-12 lg:gap-8">
+			<Card class="flex flex-col gap-12 border-3 border-primary/40">
 				<CardHeader class="space-y-4">
 					<CardTitle class="text-lg lg:text-2xl">{m.pricing_basic_title()}</CardTitle>
 					<span class="text-primary font-bold text-3xl lg:text-5xl">
@@ -255,129 +270,42 @@ const reviews = [
 				</CardHeader>
 				<CardContent>
 					<ul class="space-y-8">
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" aria-hidden="true" />
-							</div>
-							<span class="text-xl">{m.pricing_basic_feature1()}</span>
-						</li>
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" aria-hidden="true" />
-							</div>
-							<span class="text-xl">{m.pricing_basic_feature2()}</span>
-						</li>
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" aria-hidden="true" />
-							</div>
-							<span class="text-xl">{m.pricing_basic_feature3()}</span>
-						</li>
-					</ul>
-				</CardContent>
-				<CardFooter class="mt-auto">
-					<ContactUsButton
-						class="page-button bg-primary/10 **:text-text-dark hover:bg-primary/20 w-full mx-auto"
-						client:load
-					>
-						{m.pricing_basic_button()}
-					</ContactUsButton>
-				</CardFooter>
-			</Card>
-			<Card class="flex flex-col gap-12 lg:scale-105 border-3 border-primary/40">
-				<CardHeader class="space-y-4">
-					<CardTitle class="text-lg lg:text-2xl">{m.pricing_standard_title()}</CardTitle>
-					<span class="font-bold text-3xl lg:text-5xl">{m.pricing_standard_price()}</span>
-					<p class="text-xl">{m.pricing_standard_duration()}</p>
-				</CardHeader>
-				<CardContent>
-					<ul class="space-y-8">
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" aria-hidden="true" />
-							</div>
-							<span class="text-xl">{m.pricing_standard_feature1()}</span>
-						</li>
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" aria-hidden="true" />
-							</div>
-							<span class="text-xl">{m.pricing_standard_feature2()}</span>
-						</li>
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" aria-hidden="true" />
-							</div>
-							<span class="text-xl">{m.pricing_standard_feature3()}</span>
-						</li>
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" aria-hidden="true" />
-							</div>
-							<span class="text-xl">{m.pricing_standard_feature4()}</span>
-						</li>
+						{
+							freeFeatures.map((feature) => (
+								<li class="flex gap-4 items-center flex-row">
+									<div class="p-1 rounded-full bg-primary flex items-center justify-center">
+										<Check class="text-text-light size-5" aria-hidden="true" />
+									</div>
+									<span class="text-xl">{feature}</span>
+								</li>
+							))
+						}
 					</ul>
 				</CardContent>
 				<CardFooter class="mt-auto">
 					<ContactUsButton class="page-button w-full mx-auto" client:load>
-						{m.pricing_standard_button()}
+						{m.pricing_basic_button()}
 					</ContactUsButton>
 				</CardFooter>
 			</Card>
 			<Card class="flex flex-col gap-12">
 				<CardHeader class="space-y-4">
 					<CardTitle class="text-lg lg:text-2xl">{m.pricing_premium_title()}</CardTitle>
-					<span class="font-bold text-3xl lg:text-5xl ">{m.pricing_premium_price()}</span>
+					<span class="font-bold text-3xl lg:text-5xl">{m.pricing_premium_price()}</span>
 					<p class="text-xl">{m.pricing_premium_duration()}</p>
 				</CardHeader>
 				<CardContent>
 					<ul class="space-y-8">
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" aria-hidden="true" />
-							</div>
-							<span class="text-xl">{m.pricing_premium_feature1()}</span>
-						</li>
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" />
-							</div>
-							<span class="text-xl">{m.pricing_premium_feature2()}</span>
-						</li>
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" />
-							</div>
-							<span class="text-xl">{m.pricing_premium_feature3()}</span>
-						</li>
-						<li class="flex gap-4 items-center flex-row">
-							<div
-								class="p-1 rounded-full bg-primary flex items-center justify-center"
-							>
-								<Check class="text-text-light size-5" />
-							</div>
-							<span class="text-xl">{m.pricing_premium_feature4()}</span>
-						</li>
+						{
+							premiumFeatures.map((feature) => (
+								<li class="flex gap-4 items-center flex-row">
+									<div class="p-1 rounded-full bg-primary flex items-center justify-center">
+										<Check class="text-text-light size-5" aria-hidden="true" />
+									</div>
+									<span class="text-xl">{feature}</span>
+								</li>
+							))
+						}
 					</ul>
 				</CardContent>
 				<CardFooter class="mt-auto">
