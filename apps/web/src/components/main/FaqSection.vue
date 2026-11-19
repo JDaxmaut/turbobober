@@ -30,6 +30,17 @@ const faq = [
   { question: m.faq_q18(), answer: m.faq_a18() },
   { question: m.faq_q19(), answer: m.faq_a19() },
   { question: m.faq_q20(), answer: m.faq_a20() },
+  { question: m.faq_q21(), answer: m.faq_a21() },
+  { question: m.faq_q22(), answer: m.faq_a22() },
+  { question: m.faq_q23(), answer: m.faq_a23() },
+  { question: m.faq_q24(), answer: m.faq_a24() },
+  { question: m.faq_q25(), answer: m.faq_a25() },
+  { question: m.faq_q26(), answer: m.faq_a26() },
+  { question: m.faq_q27(), answer: m.faq_a27() },
+  { question: m.faq_q28(), answer: m.faq_a28() },
+  { question: m.faq_q29(), answer: m.faq_a29() },
+  { question: m.faq_q30(), answer: m.faq_a30() },
+  { question: m.faq_q31(), answer: m.faq_a31() },
 ];
 
 const size = Math.ceil(faq.length / 3);
