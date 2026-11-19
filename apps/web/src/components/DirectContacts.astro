@@ -20,14 +20,14 @@ const phone = contactData.phones[0];
 >
 	<a
 		href={phone.href}
-		class="group flex items-center gap-3 rounded-full border border-primary/20 bg-bg-front px-5 py-3 text-lg font-medium text-text-dark shadow-sm transition hover:border-primary/50 hover:shadow-md focus"
+		class="group flex items-center gap-3 whitespace-nowrap rounded-full border border-primary/20 bg-bg-front px-5 py-3 text-lg font-medium text-text-dark shadow-sm transition hover:border-primary/50 hover:shadow-md focus"
 	>
 		<span
-			class="flex size-9 items-center justify-center rounded-full bg-primary/10 text-primary"
+			class="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
 		>
 			<Phone class="size-5" aria-hidden="true" />
 		</span>
-		{phone.display}
+		<span>{phone.display}</span>
 	</a>
 	{
 		contactData.max.url && (
