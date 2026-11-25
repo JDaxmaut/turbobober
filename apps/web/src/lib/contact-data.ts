@@ -25,6 +25,7 @@ export type ContactData = {
 		name: string;
 		activity: string;
 		inn: string;
+		ogrnip: string;
 		legalAddress: string;
 	};
 };
@@ -47,7 +48,8 @@ const baseData = {
 		name: "ООО Велнес-Юг",
 		activity:
 			"Оздоровительный и медицинский туризм. Китай, Турция, Южная Корея и Россия.",
-		inn: "2311382726",
+		inn: "344222194534",
+		ogrnip: "326237500307248",
 		legalAddress: "350002, г. Краснодар., ул. Домбайская д 55 к.177",
 	},
 };
