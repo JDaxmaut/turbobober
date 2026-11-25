@@ -45,7 +45,7 @@ const baseData = {
     url: "https://max.ru/channel_medtur",
   },
 	company: {
-		name: "ООО Велнес-Юг",
+		name: "Велнес-Юг",
 		activity:
 			"Оздоровительный и медицинский туризм. Китай, Турция, Южная Корея и Россия.",
 		inn: "344222194534",
