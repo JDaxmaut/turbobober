@@ -18,21 +18,24 @@ const contactData = getContactData();
 				</h3>
 				<nav aria-labelledby="footer-company-title">
 					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
-
-						<li>
-							<a class="inline-link text-primary" href="/согласие на обработку ПД.docx" download>
-								{m.contacts_documents_consent()}
-							</a>
-						</li>
-						<li>
-							<a
-								class="inline-link text-primary"
-								href="/трансграничная на сайт.docx"
-								download
-							>
-								{m.contacts_documents_transborder_consent()}
-							</a>
-						</li>
+						<li><a class="inline-link" href={localizeHref("/#format")}>{m.nav_format()}</a></li>
+						<li><a class="inline-link" href={localizeHref("/#directions")}>{m.nav_directions()}</a></li>
+						<li><a class="inline-link" href={localizeHref("/#pricing")}>{m.nav_pricing()}</a></li>
+						<li><a class="inline-link" href={localizeHref("/contacts")}>{m.nav_contacts()}</a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="w-fit">
+				<h3 id="footer-documents-title" class="text-xl mb-8">
+					{m.footer_documents_title()}
+				</h3>
+				<nav aria-labelledby="footer-documents-title">
+					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
+						<li><a class="inline-link" href={localizeHref("/politics")}>{m.footer_policy_link()}</a></li>
+						<li><a class="inline-link" href={localizeHref("/user-agreement")}>{m.footer_user_agreement_link()}</a></li>
+						<li><a class="inline-link text-primary" href="/Medical-tour-agent_%D0%BE%D1%84%D0%B5%D1%80%D1%82%D0%B0.docx" download>{m.contacts_documents_contract()}</a></li>
+						<li><a class="inline-link text-primary" href="/согласие на обработку ПД.docx" download>{m.contacts_documents_consent()}</a></li>
+						<li><a class="inline-link text-primary" href="/трансграничная на сайт.docx" download>{m.contacts_documents_transborder_consent()}</a></li>
 					</ul>
 				</nav>
 			</div>
@@ -43,7 +46,6 @@ const contactData = getContactData();
 					<div class="h-20 rounded-md mb-4">
 						<Logo />
 					</div>
-
 					<p class="text-text-muted text-lg">
 						{contactData.company.name}
 						<br />
@@ -55,32 +57,20 @@ const contactData = getContactData();
 						contactData.phones.map((phone) => (
 							<li class="flex items-center gap-2">
 								<Phone class="stroke-primary" aria-hidden="true" />
-								<a
-									class="inline-link font-normal text-text-dark"
-									href={phone.href}
-								>
-									{phone.display}
-								</a>
+								<a class="inline-link font-normal text-text-dark" href={phone.href}>{phone.display}</a>
 							</li>
 						))
 					}
 					<li class="flex items-center gap-2">
 						<Mail class="stroke-primary" aria-hidden="true" />
-						<a
-							class="inline-link font-normal text-text-dark"
-							href={contactData.emailHref}
-						>
-							{contactData.email}
-						</a>
+						<a class="inline-link font-normal text-text-dark" href={contactData.emailHref}>{contactData.email}</a>
 					</li>
 				</ul>
 			</div>
 		</section>
 	</div>
 	<div class="pt-4 border-border border-t-2">
-		<div
-			class="container mx-auto flex flex-col lg:flex-row justify-between items-center"
-		>
+		<div class="container mx-auto flex flex-col lg:flex-row justify-between items-center">
 			<p class="text-text-muted text-base">{m.footer_rights_reserved()}</p>
 			<LocaleSwitcher client:load />
 		</div>
