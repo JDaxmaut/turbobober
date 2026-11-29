@@ -21,12 +21,11 @@ if (locale === "ru") {
     :href="localizeHref('/')"
     :class="
       cn(
-        'max-h-20 rounded-md relative block focus',
-        locale === 'ru' ? 'w-27' : 'w-22',
+        'h-12 md:h-14 w-auto max-w-[280px] rounded-md relative block focus shrink-0',
         props.class,
       )
     "
   >
-    <img class="object-contain" :src="iconPath" :alt="m.logo_alt()" />
+    <img class="h-full w-auto object-contain" :src="iconPath" :alt="m.logo_alt()" />
   </a>
 </template>
