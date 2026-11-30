@@ -15,11 +15,13 @@ const phone = contactData.phones[0];
 <MobileHeaderMenu client:load />
 
 <header
-	class="hidden xl:block px-32 border-b border-primary/20 bg-bg-front sticky z-50 top-0 backdrop-blur-2xl w-full"
+	class="hidden xl:block px-6 2xl:px-12 border-b border-primary/20 bg-bg-front sticky z-50 top-0 backdrop-blur-2xl w-full"
 >
-	<div class="relative w-full flex justify-center items-center min-h-20">
-		<div class="absolute left-0 flex items-center gap-5">
-			<Logo />
+	<div
+		class="mx-auto flex w-full min-h-20 items-center justify-between gap-4"
+	>
+		<div class="flex items-center gap-4">
+			<Logo variant="mark" />
 			<a
 				href={phone.href}
 				class="flex items-center gap-2 text-base font-medium text-text-dark transition hover:text-primary focus"
@@ -45,7 +47,7 @@ const phone = contactData.phones[0];
 		<nav aria-label={m.nav_main_label()}>
 			<HeaderNavMenu client:load />
 		</nav>
-		<div class="absolute right-0 flex gap-4">
+		<div class="flex items-center gap-4">
 			<LocaleSwitcher className="**:text-lg" client:load />
 			<ContactUsButton class="text-lg" client:load>
 				<Phone class="stroke-text-light mr-1" aria-hidden="true" />

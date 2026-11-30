@@ -6,26 +6,38 @@ import { m } from "@/paraglide/messages";
 const props = defineProps<{
   class?: string;
   alt?: string;
+  variant?: "full" | "mark";
 }>();
 
 const locale = getLocale();
-let iconPath;
-if (locale === "ru") {
-  iconPath = "/ru_logo.png";
-} else {
-  iconPath = "/en_logo.png";
-}
+const iconPath =
+  props.variant === "mark"
+    ? "/logo-mark.png"
+    : locale === "ru"
+      ? "/ru_logo.png"
+      : "/en_logo.png";
 </script>
 <template>
   <a
     :href="localizeHref('/')"
     :class="
       cn(
-        'h-12 md:h-14 w-auto max-w-[280px] rounded-md relative block focus shrink-0',
+        'relative block focus shrink-0',
+        props.variant === 'mark'
+          ? 'size-11 2xl:size-12'
+          : 'h-12 md:h-14 w-auto max-w-[280px]',
         props.class,
       )
     "
   >
-    <img class="h-full w-auto object-contain" :src="iconPath" :alt="m.logo_alt()" />
+    <img
+      :class="
+        props.variant === 'mark'
+          ? 'h-full w-full object-contain'
+          : 'h-full w-auto object-contain'
+      "
+      :src="iconPath"
+      :alt="props.alt ?? m.logo_alt()"
+    />
   </a>
 </template>
