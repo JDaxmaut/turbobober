@@ -16,14 +16,18 @@ import { m } from "@/paraglide/messages";
 import DirectionsSection from "@/components/directions/DirectionsSection.astro";
 import DirectContacts from "@/components/DirectContacts.astro";
 
-const freeFeatures = [
+const basicFeatures = [
 	m.pricing_basic_feature1(),
 	m.pricing_basic_feature2(),
 	m.pricing_basic_feature3(),
-	m.pricing_basic_feature4(),
-	m.pricing_basic_feature5(),
-	m.pricing_basic_feature6(),
-	m.pricing_basic_feature7(),
+];
+
+const selectionFeatures = [
+	m.pricing_selection_feature1(),
+	m.pricing_selection_feature2(),
+	m.pricing_selection_feature3(),
+	m.pricing_selection_feature4(),
+	m.pricing_selection_feature5(),
 ];
 
 const premiumFeatures = [
@@ -262,19 +266,18 @@ const reviews = [
 			<p>{m.pricing_desc()}</p>
 		</div>
 
-		<div class="grid lg:grid-cols-2 gap-12 lg:gap-8">
+		<div class="grid lg:grid-cols-3 gap-12 lg:gap-8">
 			<Card class="flex flex-col gap-12 border-3 border-primary/40">
 				<CardHeader class="space-y-4">
 					<CardTitle class="text-lg lg:text-2xl">{m.pricing_basic_title()}</CardTitle>
 					<span class="text-primary font-bold text-3xl lg:text-5xl">
 						{m.pricing_basic_price()}
 					</span>
-					<p class="text-xl">{m.pricing_basic_duration()}</p>
 				</CardHeader>
 				<CardContent>
 					<ul class="space-y-8">
 						{
-							freeFeatures.map((feature) => (
+							basicFeatures.map((feature) => (
 								<li class="flex gap-4 items-center flex-row">
 									<div class="p-1 rounded-full bg-primary flex items-center justify-center">
 										<Check class="text-text-light size-5" aria-hidden="true" />
@@ -288,6 +291,38 @@ const reviews = [
 				<CardFooter class="mt-auto">
 					<ContactUsButton class="page-button w-full mx-auto" client:load>
 						{m.pricing_basic_button()}
+					</ContactUsButton>
+				</CardFooter>
+			</Card>
+			<Card class="flex flex-col gap-12">
+				<CardHeader class="space-y-4">
+					<CardTitle class="text-lg lg:text-2xl">{m.pricing_selection_title()}</CardTitle>
+					<span class="text-primary font-bold text-3xl lg:text-5xl">
+						{m.pricing_selection_price()}
+					</span>
+					<p class="text-xl">{m.pricing_selection_includes()}</p>
+				</CardHeader>
+				<CardContent class="flex flex-col gap-8">
+					<ul class="space-y-4">
+						{
+							selectionFeatures.map((feature) => (
+								<li class="flex gap-4 items-start flex-row">
+									<div class="p-1 rounded-full bg-primary flex items-center justify-center shrink-0">
+										<Check class="text-text-light size-5" aria-hidden="true" />
+									</div>
+									<span class="text-xl">{feature}</span>
+								</li>
+							))
+						}
+					</ul>
+					<p class="text-base text-muted-foreground">{m.pricing_selection_note()}</p>
+				</CardContent>
+				<CardFooter class="mt-auto">
+					<ContactUsButton
+						class="page-button bg-primary/10 **:text-text-dark hover:bg-primary/20 w-full mx-auto"
+						client:load
+					>
+						{m.pricing_selection_button()}
 					</ContactUsButton>
 				</CardFooter>
 			</Card>

@@ -15,6 +15,9 @@ export type ContactData = {
 	telegram: {
 		url: string;
 	};
+	dzen: {
+		url: string;
+	};
 	whatsapp: {
 		url: string;
 	};
@@ -37,6 +40,9 @@ const baseData = {
 	email: "Med.velnes-tour@yandex.ru",
 	telegram: {
 		url: "https://t.me/medagentour",
+	},
+	dzen: {
+		url: "https://m.dzen.ru/medicaltouragent",
 	},
 	whatsapp: {
 		url: "https://wa.me/79654610748",

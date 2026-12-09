@@ -43,6 +43,20 @@ const phone = contactData.phones[0];
 					class="size-7"
 				/>
 			</a>
+			<a
+				href={contactData.dzen.url}
+				target="_blank"
+				rel="noopener"
+				aria-label="Дзен"
+				class="transition hover:opacity-80 focus"
+			>
+				<img
+					src="/dzen_logo.svg"
+					alt=""
+					aria-hidden="true"
+					class="h-7 w-auto"
+				/>
+			</a>
 		</div>
 		<nav aria-label={m.nav_main_label()}>
 			<HeaderNavMenu client:load />
