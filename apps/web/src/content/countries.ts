@@ -215,6 +215,12 @@ export const countryPageContent: Record<
 					description:
 						"Комплексные программы обследования организма, оценка факторов риска и раннее выявление возможных заболеваний.",
 				},
+				{
+					slug: "cosmetic-surgery",
+					title: "Косметическая хирургия",
+					description:
+						"Эстетические операции лица и тела, реконструктивные вмешательства, консультации пластических хирургов и индивидуальное планирование с учётом медицинских показаний.",
+				},
 			],
 			whyTitle: "Почему пациенты выбирают Южную Корею?",
 			why: [
@@ -419,6 +425,12 @@ export const countryPageContent: Record<
 					title: "Preventive medicine and check-ups",
 					description:
 						"Comprehensive body examination programmes, risk factor assessment and early detection of possible diseases.",
+				},
+				{
+					slug: "cosmetic-surgery",
+					title: "Cosmetic surgery",
+					description:
+						"Aesthetic surgery of the face and body, reconstructive procedures, plastic surgeon consultations and individual planning based on medical indications.",
 				},
 			],
 			whyTitle: "Why do patients choose South Korea?",
