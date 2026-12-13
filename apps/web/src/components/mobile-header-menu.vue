@@ -57,13 +57,32 @@ const closeSheet = () => {
           >
             {{ m.nav_format() }}
           </a>
-          <a
-            :href="localizeHref('/#directions')"
-            class="font-medium"
-            @click="closeSheet"
-          >
-            {{ m.nav_directions() }}
-          </a>
+          <div class="flex flex-col gap-3">
+            <span class="font-medium">{{ m.nav_countries() }}</span>
+            <div class="flex flex-col gap-3 border-l-2 border-primary/20 pl-4">
+              <a
+                :href="localizeHref('/china')"
+                class="text-text-muted"
+                @click="closeSheet"
+              >
+                {{ m.country_china_name() }}
+              </a>
+              <a
+                :href="localizeHref('/turkey')"
+                class="text-text-muted"
+                @click="closeSheet"
+              >
+                {{ m.country_turkey_name() }}
+              </a>
+              <a
+                :href="localizeHref('/south-korea')"
+                class="text-text-muted"
+                @click="closeSheet"
+              >
+                {{ m.country_korea_name() }}
+              </a>
+            </div>
+          </div>
           <a
             :href="localizeHref('/#pricing')"
             class="font-medium"

@@ -18,9 +18,9 @@ const phone = contactData.phones[0];
 	class="hidden xl:block px-6 2xl:px-12 border-b border-primary/20 bg-bg-front sticky z-50 top-0 backdrop-blur-2xl w-full"
 >
 	<div
-		class="mx-auto flex w-full min-h-20 items-center justify-between gap-4"
+		class="mx-auto flex w-full min-h-20 items-center justify-between gap-2 2xl:gap-4"
 	>
-		<div class="flex items-center gap-4">
+		<div class="flex shrink-0 items-center gap-3 2xl:gap-4">
 			<Logo variant="mark" />
 			<a
 				href={phone.href}
@@ -61,11 +61,16 @@ const phone = contactData.phones[0];
 		<nav aria-label={m.nav_main_label()}>
 			<HeaderNavMenu client:load />
 		</nav>
-		<div class="flex items-center gap-4">
+		<div class="flex shrink-0 items-center gap-3 2xl:gap-4">
 			<LocaleSwitcher className="**:text-lg" client:load />
-			<ContactUsButton class="text-lg" client:load>
-				<Phone class="stroke-text-light mr-1" aria-hidden="true" />
-				{m.contact_button()}
+			<ContactUsButton
+				class="h-11 shrink-0 flex-nowrap whitespace-nowrap wrap-normal text-lg"
+				client:load
+			>
+				<span class="inline-flex items-center gap-2 whitespace-nowrap leading-none">
+					<Phone class="shrink-0 stroke-text-light" aria-hidden="true" />
+					{m.contact_button()}
+				</span>
 			</ContactUsButton>
 		</div>
 	</div>

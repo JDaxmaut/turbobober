@@ -1,0 +1,9 @@
+---
+import Page from "../china.astro";
+import { ensureValidLocale } from "@/lib/ensure-valid-locale";
+
+const notFound = ensureValidLocale(Astro.params.locale);
+if (notFound) return notFound;
+---
+
+<Page />

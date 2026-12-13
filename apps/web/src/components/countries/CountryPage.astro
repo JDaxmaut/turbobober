@@ -1,0 +1,289 @@
+---
+/**
+ * Общий каркас страницы страны (Китай / Турция / Южная Корея).
+ *
+ * Тексты страницы лежат в src/content/countries.ts (ru/en).
+ * Одна фотография на страну — src/assets/countries/<country>.jpg.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import DefaultLayout from "@/layouts/default.astro";
+import ContactUsButton from "@/components/contact-us-button.vue";
+import DirectContacts from "@/components/DirectContacts.astro";
+import {
+	Card,
+	CardContent,
+	CardDescription,
+	CardHeader,
+	CardTitle,
+} from "@/components/ui/card";
+import { ArrowRight, Check, MapPin } from "lucide-vue-next";
+import { m } from "@/paraglide/messages";
+import { getLocale, localizeHref } from "@/paraglide/runtime";
+import {
+	countryPageContent,
+	type CountryId,
+} from "@/content/countries";
+import CountryDirections from "@/components/countries/CountryDirections.vue";
+import RehabilitationSection from "@/components/directions/RehabilitationSection.vue";
+import CellTherapySection from "@/components/directions/CellTherapySection.vue";
+import chinaPhoto from "@/assets/countries/china.jpg";
+import turkeyPhoto from "@/assets/countries/turkey.jpg";
+import southKoreaPhoto from "@/assets/countries/south-korea.jpg";
+
+interface Props {
+	country: CountryId;
+}
+
+const { country } = Astro.props;
+
+const locale = getLocale() === "en" ? "en" : "ru";
+const content = countryPageContent[locale][country];
+
+const countryPhotos: Record<CountryId, ImageMetadata> = {
+	china: chinaPhoto,
+	turkey: turkeyPhoto,
+	"south-korea": southKoreaPhoto,
+};
+const countryPhoto = countryPhotos[country];
+
+const countries = [
+	{
+		id: "china",
+		href: "/china",
+		name: m.country_china_name(),
+		navDesc: m.country_china_nav_desc(),
+		title: m.country_china_title(),
+		metaDescription: m.country_china_meta_description(),
+	},
+	{
+		id: "turkey",
+		href: "/turkey",
+		name: m.country_turkey_name(),
+		navDesc: m.country_turkey_nav_desc(),
+		title: m.country_turkey_title(),
+		metaDescription: m.country_turkey_meta_description(),
+	},
+	{
+		id: "south-korea",
+		href: "/south-korea",
+		name: m.country_korea_name(),
+		navDesc: m.country_korea_nav_desc(),
+		title: m.country_korea_title(),
+		metaDescription: m.country_korea_meta_description(),
+	},
+] as const;
+
+const current = countries.find((c) => c.id === country)!;
+const others = countries.filter((c) => c.id !== country);
+
+const msg = (key: string) =>
+	(m as unknown as Record<string, () => string>)[key]();
+
+const options = (prefix: string, count: number) =>
+	Array.from({ length: count }, (_, index) => msg(`${prefix}_option${index + 1}`));
+
+// Подробные списки направлений, перенесённые с главной страницы.
+const turkeyDetailedOptions: Record<string, string[]> =
+	country === "turkey"
+		? {
+				oncology: options("turkey_direction_oncology", 18),
+				"neurosurgery-orthopedics": options("turkey_direction_orthopedics", 14),
+				ophthalmology: options("turkey_direction_ophthalmology", 8),
+				"reproductive-medicine": options("turkey_direction_reproductive", 6),
+			}
+		: {};
+
+const directionItems: {
+	title: string;
+	description?: string;
+	options?: string[];
+}[] = content.directions.map((direction) => ({
+	title: direction.title,
+	description: direction.description,
+	options: turkeyDetailedOptions[direction.slug],
+}));
+
+if (country === "turkey") {
+	directionItems.push(
+		{
+			title: m.turkey_direction_transplant_title(),
+			options: options("turkey_direction_transplant", 16),
+		},
+		{
+			title: m.turkey_direction_bariatric_title(),
+			options: options("turkey_direction_bariatric", 3),
+		},
+		{
+			title: m.turkey_direction_diagnostics_title(),
+			options: options("turkey_direction_diagnostics", 6),
+		},
+		{
+			title: m.turkey_direction_hair_title(),
+			options: options("turkey_direction_hair", 8),
+		},
+		{
+			title: m.turkey_direction_dentistry_title(),
+			options: options("turkey_direction_dentistry", 8),
+		},
+		{
+			title: m.turkey_direction_aesthetic_title(),
+			options: options("turkey_direction_aesthetic", 6),
+		},
+	);
+}
+---
+
+<DefaultLayout
+	title={`${current.title} — ${m.site_name()}`}
+	description={current.metaDescription}
+>
+	<section class="container mx-auto mt-8 mb-8 space-y-8">
+		<div class="space-y-4">
+			<p class="flex items-center gap-2 text-xl font-medium text-primary">
+				<MapPin class="size-6" aria-hidden="true" />
+				{m.footer_countries_title()}
+			</p>
+			<h1 class="max-w-5xl text-4xl leading-tight text-balance lg:text-5xl">
+				{content.headline}
+			</h1>
+		</div>
+		<Image
+			src={countryPhoto}
+			alt={content.headline}
+			class="aspect-[4/3] w-full rounded-2xl object-cover shadow-sm sm:aspect-[16/9]"
+			loading="eager"
+			widths={[640, 960, 1280, 1600]}
+			sizes="(min-width: 1280px) 1200px, 100vw"
+		/>
+		<div class="max-w-4xl space-y-5">
+			{content.intro.map((paragraph) => <p>{paragraph}</p>)}
+		</div>
+	</section>
+
+	<section
+		id="country-directions"
+		class="container mx-auto space-y-8"
+		aria-labelledby="country-directions-title"
+	>
+		<h2 id="country-directions-title">{content.directionsTitle}</h2>
+		<CountryDirections items={directionItems} client:load />
+	</section>
+
+	{
+		country === "china" && (
+			<section class="container mx-auto space-y-8">
+				<RehabilitationSection client:load />
+				<CellTherapySection client:load />
+			</section>
+		)
+	}
+
+	<section
+		id="country-why"
+		class="container mx-auto space-y-8"
+		aria-labelledby="country-why-title"
+	>
+		<h2 id="country-why-title">{content.whyTitle}</h2>
+		<ul class="grid gap-4 md:grid-cols-2">
+			{
+				content.why.map((item) => (
+					<li class="flex items-start gap-4 rounded-xl border border-border bg-bg-front p-6">
+						<span class="mt-1 flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10">
+							<Check class="size-4 text-primary" aria-hidden="true" />
+						</span>
+						<span class="text-lg text-text-dark">{item}</span>
+					</li>
+				))
+			}
+		</ul>
+		{
+			content.note && (
+				<Card class="border-primary/20 bg-primary/5 p-6 shadow-none">
+					<p class="text-lg text-text-dark">{content.note}</p>
+				</Card>
+			)
+		}
+	</section>
+
+	{
+		content.process && (
+			<section
+				id="country-process"
+				class="container mx-auto space-y-8"
+				aria-labelledby="country-process-title"
+			>
+				<div class="max-w-4xl space-y-5">
+					<h2 id="country-process-title">{content.process.title}</h2>
+					<p>{content.process.intro}</p>
+					{content.process.lead && <p class="text-xl">{content.process.lead}</p>}
+				</div>
+				<ol class="grid gap-6 md:grid-cols-2">
+					{content.process.steps.map((step, index) => (
+						<li class="flex items-start gap-4 rounded-xl border border-border bg-bg-front p-6">
+							<span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-lg font-semibold text-primary">
+								{index + 1}
+							</span>
+							<span class="text-lg text-text-dark">{step}</span>
+						</li>
+					))}
+				</ol>
+			</section>
+		)
+	}
+
+	<section class="container mx-auto">
+		<p class="rounded-xl border border-dashed border-primary/30 bg-primary/5 p-6 text-base text-muted-foreground">
+			{content.disclaimer}
+		</p>
+	</section>
+
+	<section class="bg-primary/10" aria-labelledby="country-cta-label">
+		<div
+			class="container mx-auto flex flex-col lg:flex-row items-center justify-between gap-8 py-16 px-4 lg:px-32"
+		>
+			<div class="mb-8 lg:mb-0">
+				<h2 id="country-cta-label" class="mb-4 text-4xl text-center lg:text-start">
+					{m.country_page_cta_title()}
+				</h2>
+				<p>{m.directions_cta_desc()}</p>
+				<DirectContacts class="mt-8 sm:justify-start" />
+			</div>
+			<ContactUsButton class="page-button" client:load>
+				{m.directions_cta_button()}
+			</ContactUsButton>
+		</div>
+	</section>
+
+	<section class="container mx-auto space-y-8" aria-labelledby="other-countries-label">
+		<h2 id="other-countries-label" class="text-3xl">
+			{m.country_page_other_title()}
+		</h2>
+		<div class="grid gap-8 sm:grid-cols-2">
+			{
+				others.map((c) => (
+					<a href={localizeHref(c.href)} class="group focus rounded-xl">
+						<Card class="h-full transition group-hover:border-primary/60 group-hover:shadow-md">
+							<CardHeader>
+								<CardTitle class="flex items-center gap-3 text-2xl">
+									<MapPin class="size-6 text-primary" aria-hidden="true" />
+									{c.name}
+								</CardTitle>
+								<CardDescription class="text-lg">{c.navDesc}</CardDescription>
+							</CardHeader>
+							<CardContent class="mt-auto">
+								<span class="inline-flex items-center gap-2 text-lg font-medium text-primary">
+									{c.title}
+									<ArrowRight
+										class="size-5 transition group-hover:translate-x-1"
+										aria-hidden="true"
+									/>
+								</span>
+							</CardContent>
+						</Card>
+					</a>
+				))
+			}
+		</div>
+	</section>
+</DefaultLayout>

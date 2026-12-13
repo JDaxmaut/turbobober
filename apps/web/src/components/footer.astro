@@ -19,9 +19,20 @@ const contactData = getContactData();
 				<nav aria-labelledby="footer-company-title">
 					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
 						<li><a class="inline-link" href={localizeHref("/#format")}>{m.nav_format()}</a></li>
-						<li><a class="inline-link" href={localizeHref("/#directions")}>{m.nav_directions()}</a></li>
 						<li><a class="inline-link" href={localizeHref("/#pricing")}>{m.nav_pricing()}</a></li>
 						<li><a class="inline-link" href={localizeHref("/contacts")}>{m.nav_contacts()}</a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="w-fit">
+				<h3 id="footer-countries-title" class="text-xl mb-8">
+					{m.footer_countries_title()}
+				</h3>
+				<nav aria-labelledby="footer-countries-title">
+					<ul class="**:text-lg **:text-text-muted **:font-normal space-y-4">
+						<li><a class="inline-link" href={localizeHref("/china")}>{m.country_china_name()}</a></li>
+						<li><a class="inline-link" href={localizeHref("/turkey")}>{m.country_turkey_name()}</a></li>
+						<li><a class="inline-link" href={localizeHref("/south-korea")}>{m.country_korea_name()}</a></li>
 					</ul>
 				</nav>
 			</div>

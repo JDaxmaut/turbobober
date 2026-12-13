@@ -7,10 +7,19 @@ import CookieBanner from "@/components/cookie-banner.vue";
 import { m } from "@/paraglide/messages";
 import { getLocale } from "@/paraglide/runtime";
 
+interface Props {
+	/** Необязательный заголовок страницы (для SEO). По умолчанию — общий заголовок сайта. */
+	title?: string;
+	/** Необязательное описание страницы (для SEO). По умолчанию — общее описание сайта. */
+	description?: string;
+}
+
+const { title, description } = Astro.props;
+
 const locale = getLocale();
 const siteName = m.site_name();
-const siteTitle = m.site_title();
-const siteDescription = m.site_description();
+const siteTitle = title ?? m.site_title();
+const siteDescription = description ?? m.site_description();
 const siteKeywords = m.site_keywords();
 const canonicalUrl = new URL(Astro.url.pathname, Astro.url.origin).toString();
 const ogImageUrl = new URL("/logo.png", Astro.url.origin).toString();
