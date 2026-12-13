@@ -36,3 +36,9 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+
+# Local dev artifacts
+dev-*.log
+*.err.log
+/apps/web/core
+core.*
